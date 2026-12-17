@@ -191,7 +191,10 @@ docs/output.md: $(FILTER_FILE) test/input.md
 		--standalone \
 		test/input.md
 
-docs/input-html.html: test/input.md
+docs/input-html.html: test/input.md $(EXT_DIR)/fonts-and-alignment.css test/assets/preview-styles.css
+	@mkdir -p $(@D)
+	@cp $(EXT_DIR)/fonts-and-alignment.css $(@D)/
+	@cp test/assets/preview-styles.css $(@D)/
 	$(PANDOC) $< \
 		$(DEFAULTS_HTML) \
 		--syntax-highlighting=$(SYNTAX_HIGHLIGHTING) \

@@ -23,11 +23,36 @@
 % Increases the vertical spacing between rows in tables and matrices by 30%
 \renewcommand{\arraystretch}{1.3}
 
-% Wrap the Shaded environment in a minipage
-\BeforeBeginEnvironment{Shaded}{\par\noindent\begin{minipage}{\linewidth}}
-\AfterEndEnvironment{Shaded}{\end{minipage}\par\medskip}
+% --- TCOLORBOX STYLING FOR CODE BLOCKS ---
+\PassOptionsToPackage{most}{tcolorbox}
+\usepackage{tcolorbox}
 
-% Surgical color injection for code blocks
+\definecolor{skylightingbg}{HTML}{303030} % Matches Typst fill: rgb("#303030")
+
+% Override Pandoc's default Shaded environment
+\renewenvironment{Shaded}{
+  \begin{tcolorbox}[
+    breakable,                  % Allows long code blocks to span multiple pages
+    colback=skylightingbg,      % Background color
+    colframe=skylightingbg,     % Border color (matches background for a borderless look)
+    arc=4pt,                    % Matches Typst radius: 4pt
+    auto outer arc,
+    boxrule=0pt,                % Removes the stroke
+    width=\linewidth,           % Matches Typst width: 100%
+    boxsep=0pt,
+    left=1em,                   % Matches Typst inset: 1em
+    right=1em,
+    top=1em,
+    bottom=1em,
+    enlarge top by=0.5em,       % Adds a little vertical breathing room outside the box
+    enlarge bottom by=0.5em
+  ]
+}{
+  \end{tcolorbox}
+}
+% -----------------------------------------
+
+% Surgical color injection for inline code
 % We use \protect\textcolor instead of the global \renewcommand
 % which avoids disrupting the table cell layout.
 \usepackage{xcolor}

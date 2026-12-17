@@ -8,6 +8,7 @@ include-in-header:
 
 variables:
   papersize: A4
+  fontsize: 12pt
   geometry:
     - margin=20mm
   monofontoptions:
