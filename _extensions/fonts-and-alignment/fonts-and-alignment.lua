@@ -250,7 +250,8 @@ local function apply_standard_classes(elem, tag, raw, is_latex, is_typst)
       io.stderr:write('[fonts-and-alignment] Warning: Unrecognized class "' .. class_name .. '" on <' .. tag .. '>\n')
     end
 
-    if consumed or (class_name:match('^pfa%-') and known_pfa_classes[class_name]) then
+    -- For HTML, keep known pfa-* classes so the stylesheet can style them.
+    if consumed or ((is_latex or is_typst) and class_name:match('^pfa%-') and known_pfa_classes[class_name]) then
       table.remove(elem.classes, i)
     end
   end
@@ -483,7 +484,19 @@ local function apply_color(elem, tag, raw, is_latex, is_typst)
     end
 
     if tc_res then
-      open = open .. '{\\color' .. get_latex_color_fmt(tc_res) .. ' '
+      -- \color does not reach hyperref links, so set the link colors explicitly.
+      local tc_model = tc_res.model or (tc_res.is_hex and 'HTML')
+      local tc_name = 'pfatc'
+      open = open .. '{'
+      if tc_model then
+        open = open .. '\\definecolor{pfatc}{' .. tc_model .. '}{' .. tc_res.value .. '}'
+      else
+        tc_name = tc_res.value
+      end
+      open = open .. '\\color' .. get_latex_color_fmt(tc_res)
+        .. '\\makeatletter\\@ifpackageloaded{hyperref}{\\hypersetup{linkcolor=' .. tc_name
+        .. ',urlcolor=' .. tc_name .. ',citecolor=' .. tc_name .. ',filecolor=' .. tc_name
+        .. '}}{}\\makeatother '
       close = '}' .. close
     end
 
@@ -530,10 +543,10 @@ local function apply_color(elem, tag, raw, is_latex, is_typst)
 
     if tc_code then
       if tag == 'Span' then
-        open = open .. '#text(fill: ' .. tc_code .. ')['
-        close = ']' .. close
+        open = open .. '#[\n#show link: set text(fill: ' .. tc_code .. ')\n#text(fill: ' .. tc_code .. ')['
+        close = ']]' .. close
       else
-        open = '#set text(fill: ' .. tc_code .. ')\n' .. open
+        open = '#set text(fill: ' .. tc_code .. ')\n#show link: set text(fill: ' .. tc_code .. ')\n' .. open
       end
     end
 

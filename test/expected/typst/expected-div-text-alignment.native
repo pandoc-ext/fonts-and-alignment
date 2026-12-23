@@ -111,7 +111,7 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-align-left}\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [] )
+    ( "" , [ "pfa-align-left" ] , [] )
     [ Para
         [ Str "Lorem"
         , Space
@@ -190,7 +190,7 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-align-center}\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [] )
+    ( "" , [ "pfa-align-center" ] , [] )
     [ Para
         [ Str "Lorem"
         , Space
@@ -269,7 +269,7 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-align-right}\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [] )
+    ( "" , [ "pfa-align-right" ] , [] )
     [ Para
         [ Str "Lorem"
         , Space
@@ -387,7 +387,7 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-align-center}\nLorem ipsum dolor sit amet,\\\nconsectetur adipiscing elit, sed do eiusmod tempor\\\nincididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [] )
+    ( "" , [ "pfa-align-center" ] , [] )
     [ Para
         [ Str "Lorem"
         , Space

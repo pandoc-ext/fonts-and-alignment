@@ -160,7 +160,10 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-weight-bold .pfa-family-sans .pfa-size-l pfa-color=\"red\"}\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [ ( "style" , "color: #FF0000;" ) ] )
+    ( ""
+    , [ "pfa-weight-bold" , "pfa-family-sans" , "pfa-size-l" ]
+    , [ ( "style" , "color: #FF0000;" ) ]
+    )
     [ Para
         [ Str "Lorem"
         , Space
@@ -285,7 +288,10 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-weight-bold .pfa-family-mono .pfa-size-s}\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [] )
+    ( ""
+    , [ "pfa-weight-bold" , "pfa-family-mono" , "pfa-size-s" ]
+    , []
+    )
     [ Para
         [ Str "Lorem"
         , Space
@@ -382,7 +388,10 @@
     ( "" , [ "markdown" ] , [] )
     "::: {.pfa-style-smallcaps pfa-color=\"forestgreen\"}\nLorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n:::"
 , Div
-    ( "" , [] , [ ( "style" , "color: #228B22;" ) ] )
+    ( ""
+    , [ "pfa-style-smallcaps" ]
+    , [ ( "style" , "color: #228B22;" ) ]
+    )
     [ Para
         [ Str "Lorem"
         , Space
@@ -587,7 +596,10 @@
     ( "" , [ "markdown" ] , [] )
     ":::: {.pfa-family-sans .pfa-size-xl pfa-color=\"navy\"}\nThis represents the outer parent design container level.\n\n::: {.pfa-weight-bold .pfa-style-italic pfa-color=\"red\"}\nThis represents the inner child container executing nested local overrides.\n:::\n\nBack to parent element layout properties container tracking baseline variables.\n::::"
 , Div
-    ( "" , [] , [ ( "style" , "color: #000080;" ) ] )
+    ( ""
+    , [ "pfa-family-sans" , "pfa-size-xl" ]
+    , [ ( "style" , "color: #000080;" ) ]
+    )
     [ Para
         [ Str "This"
         , Space
@@ -606,7 +618,10 @@
         , Str "level."
         ]
     , Div
-        ( "" , [] , [ ( "style" , "color: #FF0000;" ) ] )
+        ( ""
+        , [ "pfa-weight-bold" , "pfa-style-italic" ]
+        , [ ( "style" , "color: #FF0000;" ) ]
+        )
         [ Para
             [ Str "This"
             , Space

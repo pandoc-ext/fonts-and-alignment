@@ -85,7 +85,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-3xs}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-3xs" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -160,7 +160,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-2xs}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-2xs" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -228,7 +228,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-xs}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-xs" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -296,7 +296,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-s}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-s" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -366,7 +366,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-normal}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-normal" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -436,7 +436,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-l}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-l" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -506,7 +506,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-xl}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-xl" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -583,7 +583,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-2xl}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-2xl" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -662,7 +662,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-size-3xl}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-size-3xl" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"

@@ -461,15 +461,25 @@ conventions. All examples below resolve to the standard CSS3
     align: (left,left,left,),
     table.header([Naming], [Syntax], [Output],),
     table.hline(),
-    [Lowercase], [#NormalTok("[Sample]{pfa-color=\"mediumvioletred\"}");], [#text(fill: rgb("#c71585"))[Sample]],
+    [Lowercase], [#NormalTok("[Sample]{pfa-color=\"mediumvioletred\"}");], [#[
+    #show link: set text(fill: rgb("#c71585"))
+    #text(fill: rgb("#c71585"))[Sample]]],
     [Title
-    Case], [#NormalTok("[Sample]{pfa-color=\"Medium Violet Red\"}");], [#text(fill: rgb("#c71585"))[Sample]],
+    Case], [#NormalTok("[Sample]{pfa-color=\"Medium Violet Red\"}");], [#[
+    #show link: set text(fill: rgb("#c71585"))
+    #text(fill: rgb("#c71585"))[Sample]]],
     [Kebab
-    Case], [#NormalTok("[Sample]{pfa-color=\"medium-violet-red\"}");], [#text(fill: rgb("#c71585"))[Sample]],
+    Case], [#NormalTok("[Sample]{pfa-color=\"medium-violet-red\"}");], [#[
+    #show link: set text(fill: rgb("#c71585"))
+    #text(fill: rgb("#c71585"))[Sample]]],
     [Snake
-    Case], [#NormalTok("[Sample]{pfa-color=\"medium_violet_red\"}");], [#text(fill: rgb("#c71585"))[Sample]],
+    Case], [#NormalTok("[Sample]{pfa-color=\"medium_violet_red\"}");], [#[
+    #show link: set text(fill: rgb("#c71585"))
+    #text(fill: rgb("#c71585"))[Sample]]],
     [Pascal
-    Case], [#NormalTok("[Sample]{pfa-color=\"MediumVioletRed\"}");], [#text(fill: rgb("#c71585"))[Sample]],
+    Case], [#NormalTok("[Sample]{pfa-color=\"MediumVioletRed\"}");], [#[
+    #show link: set text(fill: rgb("#c71585"))
+    #text(fill: rgb("#c71585"))[Sample]]],
   )]
   , kind: table
   )
@@ -482,14 +492,18 @@ conventions. All examples below resolve to the standard CSS3
     align: (left,left,left,),
     table.header([Input Type], [Syntax], [Output],),
     table.hline(),
-    [CSS3
-    Named], [#NormalTok("[Sample]{pfa-color=\"crimson\"}");], [#text(fill: rgb("#dc143c"))[Sample]],
-    [Hex
-    Full], [#NormalTok("[Sample]{pfa-color=\"#2E8B57\"}");], [#text(fill: rgb("#2e8b57"))[Sample]],
+    [CSS3 Named], [#NormalTok("[Sample]{pfa-color=\"crimson\"}");], [#[
+    #show link: set text(fill: rgb("#dc143c"))
+    #text(fill: rgb("#dc143c"))[Sample]]],
+    [Hex Full], [#NormalTok("[Sample]{pfa-color=\"#2E8B57\"}");], [#[
+    #show link: set text(fill: rgb("#2e8b57"))
+    #text(fill: rgb("#2e8b57"))[Sample]]],
     [Hex Shorthand#footnote[Three-digit shorthand expands by duplicating
     each single hexadecimal digit per RGB channel (e.g., '\#666' expands
     to
-    '\#666666').]], [#NormalTok("[Sample]{pfa-color=\"#666\"}");], [#text(fill: rgb("#666666"))[Sample]],
+    '\#666666').]], [#NormalTok("[Sample]{pfa-color=\"#666\"}");], [#[
+    #show link: set text(fill: rgb("#666666"))
+    #text(fill: rgb("#666666"))[Sample]]],
   )]
   , kind: table
   )
@@ -531,11 +545,17 @@ the native CSS #NormalTok("color-mix()"); function).
     table.header([Mixing Type], [Syntax], [Output],),
     table.hline(),
     [Tint (40%
-    Base)], [#NormalTok("[Sample]{pfa-color=\"Maroon!40\"}");], [#text(fill: color.mix((rgb("#800000"), 40%), (rgb("#ffffff"), 60%)))[Sample]],
+    Base)], [#NormalTok("[Sample]{pfa-color=\"Maroon!40\"}");], [#[
+    #show link: set text(fill: color.mix((rgb("#800000"), 40%), (rgb("#ffffff"), 60%)))
+    #text(fill: color.mix((rgb("#800000"), 40%), (rgb("#ffffff"), 60%)))[Sample]]],
     [Shade (80%
-    Base)], [#NormalTok("[Sample]{pfa-color=\"MediumVioletRed!80!black\"}");], [#text(fill: color.mix((rgb("#c71585"), 80%), (rgb("#000000"), 20%)))[Sample]],
+    Base)], [#NormalTok("[Sample]{pfa-color=\"MediumVioletRed!80!black\"}");], [#[
+    #show link: set text(fill: color.mix((rgb("#c71585"), 80%), (rgb("#000000"), 20%)))
+    #text(fill: color.mix((rgb("#c71585"), 80%), (rgb("#000000"), 20%)))[Sample]]],
     [Mix
-    (50/50)], [#NormalTok("[Sample]{pfa-color=\"RoyalBlue!50!ForestGreen\"}");], [#text(fill: color.mix((rgb("#4169e1"), 50%), (rgb("#228b22"), 50%)))[Sample]],
+    (50/50)], [#NormalTok("[Sample]{pfa-color=\"RoyalBlue!50!ForestGreen\"}");], [#[
+    #show link: set text(fill: color.mix((rgb("#4169e1"), 50%), (rgb("#228b22"), 50%)))
+    #text(fill: color.mix((rgb("#4169e1"), 50%), (rgb("#228b22"), 50%)))[Sample]]],
   )]
   , kind: table
   )
@@ -571,8 +591,9 @@ Use the #NormalTok("pfa-color"); attribute to change the color of the
 text itself. It can be applied to inline spans or multiline blocks.
 
 #Skylighting(([#NormalTok("This is normal text, but ");#CommentTok("[");#OtherTok("Sample");#CommentTok("]");#NormalTok("{pfa-color=\"tomato\"} overrides the default text color.");],));
-This is normal text, but #text(fill: rgb("#ff6347"))[Sample] overrides
-the default text color.
+This is normal text, but #[
+#show link: set text(fill: rgb("#ff6347"))
+#text(fill: rgb("#ff6347"))[Sample]] overrides the default text color.
 
 === Backgrounds and Borders
 <backgrounds-and-borders>
@@ -614,8 +635,9 @@ both inline bracketed spans and multiline fenced divs.
 <example-1-inline-spans>
 #Skylighting(([#NormalTok("This is a ");#CommentTok("[");#OtherTok("Sample");#CommentTok("]");#NormalTok("{pfa-bg-color=\"aliceblue\" pfa-color=\"navy\" pfa-padding=\"0.2em 0.6em\" pfa-bg-border-width=\"0.5pt\" pfa-bg-border-color=\"steelblue\" pfa-bg-radius=\"1em\"} of an inline badge.");],));
 This is a
-#box(inset: (top: 0.2em, right: 0.6em, bottom: 0.2em, left: 0.6em), fill: rgb("#f0f8ff"), stroke: 0.5pt + rgb("#4682b4"), radius: 1em)[#text(fill: rgb("#000080"))[Sample]]
-of an inline badge.
+#box(inset: (top: 0.2em, right: 0.6em, bottom: 0.2em, left: 0.6em), fill: rgb("#f0f8ff"), stroke: 0.5pt + rgb("#4682b4"), radius: 1em)[#[
+#show link: set text(fill: rgb("#000080"))
+#text(fill: rgb("#000080"))[Sample]]] of an inline badge.
 
 ==== Example 2: Multiline Blocks
 <example-2-multiline-blocks>
@@ -639,7 +661,9 @@ name with #NormalTok("typst");.
   #NormalTok("[Sample]{pfa-bg-color=\"typstmaroon\" pfa-color=\"white\" pfa-padding=\"0.2em\"}");
 
 - #strong[Output:]
-  #box(inset: (top: 0.2em, right: 0.2em, bottom: 0.2em, left: 0.2em), fill: rgb("#85144b"))[#text(fill: rgb("#ffffff"))[Sample]]
+  #box(inset: (top: 0.2em, right: 0.2em, bottom: 0.2em, left: 0.2em), fill: rgb("#85144b"))[#[
+  #show link: set text(fill: rgb("#ffffff"))
+  #text(fill: rgb("#ffffff"))[Sample]]]
 
 == Text Alignment within Fenced Divs
 <text-alignment-within-fenced-divs>
@@ -719,11 +743,15 @@ definitions.
     table.header([Style], [Syntax], [Output],),
     table.hline(),
     [Bold
-    Sans-Serif], [#NormalTok("[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color=\"red\"}");], [#text(fill: rgb("#ff0000"))[#text(weight: 700)[#text(font: "Noto Sans")[#text(size: 1.2em)[Sample]]]]],
+    Sans-Serif], [#NormalTok("[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color=\"red\"}");], [#[
+    #show link: set text(fill: rgb("#ff0000"))
+    #text(fill: rgb("#ff0000"))[#text(weight: 700)[#text(font: "Noto Sans")[#text(size: 1.2em)[Sample]]]]]],
     [Italic
     Monospace], [#NormalTok("[Sample]{.pfa-style-italic .pfa-family-mono .pfa-size-s}");], [#text(style: "italic")[#text(font: "Fira Mono")[#text(size: 0.9125em)[Sample]]]],
     [Small Caps,
-    Colored], [#NormalTok("[Sample]{.pfa-style-smallcaps pfa-color=\"forestgreen\"}");], [#text(fill: rgb("#228b22"))[#smallcaps[Sample]]],
+    Colored], [#NormalTok("[Sample]{.pfa-style-smallcaps pfa-color=\"forestgreen\"}");], [#[
+    #show link: set text(fill: rgb("#228b22"))
+    #text(fill: rgb("#228b22"))[#smallcaps[Sample]]]],
   )]
   , kind: table
   )
@@ -740,6 +768,7 @@ attribute behavior.
 [#NormalTok(":::");],));
 #block[
 #set text(fill: rgb("#191970"))
+#show link: set text(fill: rgb("#191970"))
 #align(center)[
 #set text(font: "Noto Sans")
 #set text(weight: 700)

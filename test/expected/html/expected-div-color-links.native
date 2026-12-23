@@ -1,0 +1,209 @@
+[ Header
+    2
+    ( "links-inherit-the-div-color" , [] , [] )
+    [ Str "1."
+    , Space
+    , Str "Links"
+    , Space
+    , Str "Inherit"
+    , Space
+    , Str "the"
+    , Space
+    , Str "Div"
+    , Space
+    , Str "Color"
+    ]
+, Para
+    [ Str "Verifies"
+    , Space
+    , Str "that"
+    , Space
+    , Str "a"
+    , Space
+    , Str "link"
+    , Space
+    , Str "inside"
+    , Space
+    , Str "a"
+    , Space
+    , Str "div"
+    , Space
+    , Str "with"
+    , Space
+    , Code ( "" , [] , [] ) "pfa-color"
+    , Space
+    , Str "takes"
+    , Space
+    , Str "the"
+    , Space
+    , Str "div\8217s"
+    , Space
+    , Str "color"
+    , Space
+    , Str "instead"
+    , Space
+    , Str "of"
+    , Space
+    , Str "the"
+    , Space
+    , Str "default"
+    , Space
+    , Str "link"
+    , Space
+    , Str "color."
+    ]
+, CodeBlock
+    ( "" , [ "markdown" ] , [] )
+    "::: {pfa-color=\"mediumvioletred\"}\nVisit [the Pandoc manual](https://pandoc.org/MANUAL.html) for details.\n:::"
+, Div
+    ( "" , [] , [ ( "style" , "color: #C71585;" ) ] )
+    [ Para
+        [ Str "Visit"
+        , Space
+        , Link
+            ( "" , [] , [] )
+            [ Str "the" , Space , Str "Pandoc" , Space , Str "manual" ]
+            ( "https://pandoc.org/MANUAL.html" , "" )
+        , Space
+        , Str "for"
+        , Space
+        , Str "details."
+        ]
+    ]
+, Header
+    2
+    ( "hex-color-with-link" , [] , [] )
+    [ Str "2."
+    , Space
+    , Str "Hex"
+    , Space
+    , Str "Color"
+    , Space
+    , Str "with"
+    , Space
+    , Str "Link"
+    ]
+, CodeBlock
+    ( "" , [ "markdown" ] , [] )
+    "::: {pfa-color=\"#239dad\"}\nVisit [the Pandoc manual](https://pandoc.org/MANUAL.html) for details.\n:::"
+, Div
+    ( "" , [] , [ ( "style" , "color: #239DAD;" ) ] )
+    [ Para
+        [ Str "Visit"
+        , Space
+        , Link
+            ( "" , [] , [] )
+            [ Str "the" , Space , Str "Pandoc" , Space , Str "manual" ]
+            ( "https://pandoc.org/MANUAL.html" , "" )
+        , Space
+        , Str "for"
+        , Space
+        , Str "details."
+        ]
+    ]
+, Header
+    2
+    ( "background-color-only-leaves-links-alone" , [] , [] )
+    [ Str "3."
+    , Space
+    , Str "Background"
+    , Space
+    , Str "Color"
+    , Space
+    , Str "Only"
+    , Space
+    , Str "Leaves"
+    , Space
+    , Str "Links"
+    , Space
+    , Str "Alone"
+    ]
+, CodeBlock
+    ( "" , [ "markdown" ] , [] )
+    "::: {pfa-bg-color=\"lightyellow\"}\nVisit [the Pandoc manual](https://pandoc.org/MANUAL.html) for details.\n:::"
+, Div
+    ( "" , [] , [ ( "style" , "background-color: #FFFFE0;" ) ] )
+    [ Para
+        [ Str "Visit"
+        , Space
+        , Link
+            ( "" , [] , [] )
+            [ Str "the" , Space , Str "Pandoc" , Space , Str "manual" ]
+            ( "https://pandoc.org/MANUAL.html" , "" )
+        , Space
+        , Str "for"
+        , Space
+        , Str "details."
+        ]
+    ]
+, Header
+    2
+    ( "a-different-color-for-one-link" , [] , [] )
+    [ Str "4."
+    , Space
+    , Str "A"
+    , Space
+    , Str "Different"
+    , Space
+    , Str "Color"
+    , Space
+    , Str "for"
+    , Space
+    , Str "One"
+    , Space
+    , Str "Link"
+    ]
+, Para
+    [ Str "Wrapping"
+    , Space
+    , Str "the"
+    , Space
+    , Str "link"
+    , Space
+    , Str "in"
+    , Space
+    , Str "its"
+    , Space
+    , Str "own"
+    , Space
+    , Str "span"
+    , Space
+    , Str "overrides"
+    , Space
+    , Str "the"
+    , Space
+    , Str "div\8217s"
+    , Space
+    , Str "color"
+    , Space
+    , Str "for"
+    , Space
+    , Str "that"
+    , Space
+    , Str "link"
+    , Space
+    , Str "only."
+    ]
+, CodeBlock
+    ( "" , [ "markdown" ] , [] )
+    "::: {pfa-color=\"red\"}\nRed text and [[a green link](https://pandoc.org/MANUAL.html)]{pfa-color=\"green\"}.\n:::"
+, Div
+    ( "" , [] , [ ( "style" , "color: #FF0000;" ) ] )
+    [ Para
+        [ Str "Red"
+        , Space
+        , Str "text"
+        , Space
+        , Str "and"
+        , Space
+        , Span
+            ( "" , [] , [ ( "style" , "color: #008000;" ) ] )
+            [ Link
+                ( "" , [] , [] )
+                [ Str "a" , Space , Str "green" , Space , Str "link" ]
+                ( "https://pandoc.org/MANUAL.html" , "" )
+            ]
+        , Str "."
+        ]
+    ]
+]

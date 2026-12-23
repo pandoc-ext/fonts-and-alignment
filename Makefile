@@ -78,7 +78,7 @@ filter-proxy: $(FILTER_FILE) ## Generate the cross-platform root-level filter pr
 # Testing Rules (Using clean YAML Defaults + Format Overrides)
 # ==============================================================================
 .PHONY: test
-test: $(FILTER_FILE) $(addprefix test-,$(DIFF_NAMES)) ## Run all multi-backend AST differential tests
+test: $(FILTER_FILE) $(addprefix test-,$(DIFF_NAMES)) test-output ## Run all multi-backend AST differential tests
 
 test-%: $(FILTER_FILE) test/fixtures/%.md
 	@echo "🧪 Verifying AST layout integrity for case: $*"
@@ -99,6 +99,26 @@ test-%: $(FILTER_FILE) test/fixtures/%.md
 		$(PANDOC) test/fixtures/$*.md $(DEFAULTS_HTML) -t json | \
 			$(PANDOC) -f json -t native | $(DIFF) test/expected/html/expected-$*.native -; \
 	fi
+
+# Raw LaTeX/Typst output checks. The AST tests above run the filter with
+# FORMAT=json, so they never exercise the LaTeX/Typst code paths.
+OUTPUT_FIXTURES := div-color-links span-color-links
+
+.PHONY: test-output
+test-output: $(FILTER_FILE) ## Diff raw LaTeX/Typst output for the link-color fixtures
+	@for n in $(OUTPUT_FIXTURES); do \
+		echo "🧪 Verifying raw LaTeX/Typst output for case: $$n"; \
+		$(PANDOC) test/fixtures/$$n.md -t latex --lua-filter=$(FILTER_FILE) | $(DIFF) test/expected/output/expected-$$n.tex - || exit 1; \
+		$(PANDOC) test/fixtures/$$n.md -t typst --lua-filter=$(FILTER_FILE) | $(DIFF) test/expected/output/expected-$$n.typ - || exit 1; \
+	done
+
+.PHONY: update-output
+update-output: $(FILTER_FILE) ## Regenerate raw LaTeX/Typst output snapshots
+	@mkdir -p test/expected/output
+	@for n in $(OUTPUT_FIXTURES); do \
+		$(PANDOC) test/fixtures/$$n.md -t latex --lua-filter=$(FILTER_FILE) > test/expected/output/expected-$$n.tex; \
+		$(PANDOC) test/fixtures/$$n.md -t typst --lua-filter=$(FILTER_FILE) > test/expected/output/expected-$$n.typ; \
+	done
 
 .PHONY: update-expected
 update-expected: $(FILTER_FILE) $(addprefix update-,$(DIFF_NAMES)) ## Regenerate all target ground-truth AST snapshots

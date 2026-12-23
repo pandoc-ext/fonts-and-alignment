@@ -150,3 +150,10 @@
 .pfa-align-right {
   text-align: right;
 }
+
+/* Links inside an element with pfa-color inherit its text color. */
+[style^="color:"] a,
+[style*=";color:"] a,
+[style*=" color:"] a {
+  color: inherit;
+}

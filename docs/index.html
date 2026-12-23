@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.14" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Fonts and Alignment Filter</title>
   <style>
@@ -63,7 +63,7 @@
         color: #aaaaaa;
       }
     pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
+    div.sourceCode, :not(pre) > code.sourceCode
       {   }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
@@ -97,27 +97,7 @@
     code span.va { color: #19177c; } /* Variable */
     code span.vs { color: #4070a0; } /* VerbatimString */
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }  </style>
+  </style>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -1531,7 +1511,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">This is a line of text in extra extra large font.</span><span class="co">]</span>{.pfa-size-2xl}</span>
 <span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>This is a line of text in extra extra large font.</span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">This is a line of text in extra extra large font.</span><span class="co">]</span>{.pfa-size-2xl}</span>
 <span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a><span class="in">``` markdown</span></span>
 <span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a>::: {.pfa-size-2xl}</span>
@@ -1539,7 +1519,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>::: pfa-size-2xl</span>
 <span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>This multiline block showcases the filters&#39;s capability to apply extra</span>
 <span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a>extra large font to an entire section of text by wrapping the content in</span>
 <span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a>a Fenced Div.</span>
@@ -1552,27 +1532,27 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>column is provided for descriptive purposes, as these labels are not</span>
 <span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a>native to Typst or HTML/CSS.</span>
 <span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a>  -----------------------------------------------------------------------</span>
+<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a>  -------------------------------------------------------------------------------</span>
 <span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a>  LaTeX Reference   Syntax                           Output</span>
-<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a>  ----------------- -------------------------------- --------------------</span>
-<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>  tiny              <span class="in">`[Sample]{.pfa-size-3xs}`</span>        Sample</span>
+<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a>  ----------------- -------------------------------- ----------------------------</span>
+<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>  tiny              <span class="in">`[Sample]{.pfa-size-3xs}`</span>        <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-3xs}</span>
 <span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>  scriptsize        <span class="in">`[Sample]{.pfa-size-2xs}`</span>        Sample</span>
+<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>  scriptsize        <span class="in">`[Sample]{.pfa-size-2xs}`</span>        <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-2xs}</span>
 <span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>  footnotesize      <span class="in">`[Sample]{.pfa-size-xs}`</span>         Sample</span>
+<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>  footnotesize      <span class="in">`[Sample]{.pfa-size-xs}`</span>         <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-xs}</span>
 <span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a>  small             <span class="in">`[Sample]{.pfa-size-s}`</span>          Sample</span>
+<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a>  small             <span class="in">`[Sample]{.pfa-size-s}`</span>          <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-s}</span>
 <span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>  normal            <span class="in">`[Sample]{.pfa-size-normal}`</span>     Sample</span>
+<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>  normal            <span class="in">`[Sample]{.pfa-size-normal}`</span>     <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-normal}</span>
 <span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>  large             <span class="in">`[Sample]{.pfa-size-l}`</span>          Sample</span>
+<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>  large             <span class="in">`[Sample]{.pfa-size-l}`</span>          <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-l}</span>
 <span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a>  Large             <span class="in">`[Sample]{.pfa-size-xl}`</span>         Sample</span>
+<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a>  Large             <span class="in">`[Sample]{.pfa-size-xl}`</span>         <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-xl}</span>
 <span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a>  LARGE             <span class="in">`[Sample]{.pfa-size-2xl}`</span>        Sample</span>
+<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a>  LARGE             <span class="in">`[Sample]{.pfa-size-2xl}`</span>        <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-2xl}</span>
 <span id="cb24-71"><a href="#cb24-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a>  huge              <span class="in">`[Sample]{.pfa-size-3xl}`</span>        Sample</span>
-<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a>  -----------------------------------------------------------------------</span>
+<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a>  huge              <span class="in">`[Sample]{.pfa-size-3xl}`</span>        <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-size-3xl}</span>
+<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a>  -------------------------------------------------------------------------------</span>
 <span id="cb24-74"><a href="#cb24-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-75"><a href="#cb24-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Font Sizing in Fenced Divs</span></span>
 <span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a></span>
@@ -1587,7 +1567,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-85"><a href="#cb24-85" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-86"><a href="#cb24-86" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-87"><a href="#cb24-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-88"><a href="#cb24-88" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-88"><a href="#cb24-88" aria-hidden="true" tabindex="-1"></a>::: pfa-size-xs</span>
 <span id="cb24-89"><a href="#cb24-89" aria-hidden="true" tabindex="-1"></a>This paragraph renders at the *extra small* font size.</span>
 <span id="cb24-90"><a href="#cb24-90" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-91"><a href="#cb24-91" aria-hidden="true" tabindex="-1"></a></span>
@@ -1599,7 +1579,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-97"><a href="#cb24-97" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-98"><a href="#cb24-98" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-99"><a href="#cb24-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-100"><a href="#cb24-100" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-100"><a href="#cb24-100" aria-hidden="true" tabindex="-1"></a>::: pfa-size-normal</span>
 <span id="cb24-101"><a href="#cb24-101" aria-hidden="true" tabindex="-1"></a>This paragraph renders at the *normal* font size.</span>
 <span id="cb24-102"><a href="#cb24-102" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-103"><a href="#cb24-103" aria-hidden="true" tabindex="-1"></a></span>
@@ -1611,7 +1591,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-109"><a href="#cb24-109" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-110"><a href="#cb24-110" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-111"><a href="#cb24-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-112"><a href="#cb24-112" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-112"><a href="#cb24-112" aria-hidden="true" tabindex="-1"></a>::: pfa-size-l</span>
 <span id="cb24-113"><a href="#cb24-113" aria-hidden="true" tabindex="-1"></a>This paragraph renders at the *large* font size.</span>
 <span id="cb24-114"><a href="#cb24-114" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-115"><a href="#cb24-115" aria-hidden="true" tabindex="-1"></a></span>
@@ -1622,31 +1602,31 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-120"><a href="#cb24-120" aria-hidden="true" tabindex="-1"></a>all formats to ensure consistent output, regardless of the underlying</span>
 <span id="cb24-121"><a href="#cb24-121" aria-hidden="true" tabindex="-1"></a>engine.</span>
 <span id="cb24-122"><a href="#cb24-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-123"><a href="#cb24-123" aria-hidden="true" tabindex="-1"></a>  ------------------------------------------------------------------------</span>
+<span id="cb24-123"><a href="#cb24-123" aria-hidden="true" tabindex="-1"></a>  -----------------------------------------------------------------------------------------------</span>
 <span id="cb24-124"><a href="#cb24-124" aria-hidden="true" tabindex="-1"></a>  Typographic Style       Syntax                                 Output</span>
-<span id="cb24-125"><a href="#cb24-125" aria-hidden="true" tabindex="-1"></a>  ----------------------- -------------------------------------- ---------</span>
-<span id="cb24-126"><a href="#cb24-126" aria-hidden="true" tabindex="-1"></a>  Normal (weight)         <span class="in">`[Sample]{.pfa-weight-normal}`</span>         Sample</span>
+<span id="cb24-125"><a href="#cb24-125" aria-hidden="true" tabindex="-1"></a>  ----------------------- -------------------------------------- --------------------------------</span>
+<span id="cb24-126"><a href="#cb24-126" aria-hidden="true" tabindex="-1"></a>  Normal (weight)         <span class="in">`[Sample]{.pfa-weight-normal}`</span>         <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-weight-normal}</span>
 <span id="cb24-127"><a href="#cb24-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-128"><a href="#cb24-128" aria-hidden="true" tabindex="-1"></a>  Medium (weight)         <span class="in">`[Sample]{.pfa-weight-medium}`</span>         Sample</span>
+<span id="cb24-128"><a href="#cb24-128" aria-hidden="true" tabindex="-1"></a>  Medium (weight)         <span class="in">`[Sample]{.pfa-weight-medium}`</span>         <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-weight-medium}</span>
 <span id="cb24-129"><a href="#cb24-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-130"><a href="#cb24-130" aria-hidden="true" tabindex="-1"></a>  Bold (weight)           <span class="in">`[Sample]{.pfa-weight-bold}`</span>           Sample</span>
+<span id="cb24-130"><a href="#cb24-130" aria-hidden="true" tabindex="-1"></a>  Bold (weight)           <span class="in">`[Sample]{.pfa-weight-bold}`</span>           <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-weight-bold}</span>
 <span id="cb24-131"><a href="#cb24-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-132"><a href="#cb24-132" aria-hidden="true" tabindex="-1"></a>  Emphasis (style)        <span class="in">`[Sample]{.pfa-style-emph}`</span>            Sample</span>
+<span id="cb24-132"><a href="#cb24-132" aria-hidden="true" tabindex="-1"></a>  Emphasis (style)        <span class="in">`[Sample]{.pfa-style-emph}`</span>            <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-emph}</span>
 <span id="cb24-133"><a href="#cb24-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-134"><a href="#cb24-134" aria-hidden="true" tabindex="-1"></a>  Upright (style)         <span class="in">`[Sample]{.pfa-style-upright}`</span>         Sample</span>
+<span id="cb24-134"><a href="#cb24-134" aria-hidden="true" tabindex="-1"></a>  Upright (style)         <span class="in">`[Sample]{.pfa-style-upright}`</span>         <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-upright}</span>
 <span id="cb24-135"><a href="#cb24-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-136"><a href="#cb24-136" aria-hidden="true" tabindex="-1"></a>  Italic (style)          <span class="in">`[Sample]{.pfa-style-italic}`</span>          Sample</span>
+<span id="cb24-136"><a href="#cb24-136" aria-hidden="true" tabindex="-1"></a>  Italic (style)          <span class="in">`[Sample]{.pfa-style-italic}`</span>          <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-italic}</span>
 <span id="cb24-137"><a href="#cb24-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-138"><a href="#cb24-138" aria-hidden="true" tabindex="-1"></a>  Slanted (style)         <span class="in">`[Sample]{.pfa-style-slanted}`</span>         Sample</span>
+<span id="cb24-138"><a href="#cb24-138" aria-hidden="true" tabindex="-1"></a>  Slanted (style)         <span class="in">`[Sample]{.pfa-style-slanted}`</span>         <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-slanted}</span>
 <span id="cb24-139"><a href="#cb24-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-140"><a href="#cb24-140" aria-hidden="true" tabindex="-1"></a>  Small Caps (style)      <span class="in">`[Sample]{.pfa-style-smallcaps}`</span>       Sample</span>
+<span id="cb24-140"><a href="#cb24-140" aria-hidden="true" tabindex="-1"></a>  Small Caps (style)      <span class="in">`[Sample]{.pfa-style-smallcaps}`</span>       <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-smallcaps}</span>
 <span id="cb24-141"><a href="#cb24-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-142"><a href="#cb24-142" aria-hidden="true" tabindex="-1"></a>  Serif (family)          <span class="in">`[Sample]{.pfa-family-serif}`</span>          Sample</span>
+<span id="cb24-142"><a href="#cb24-142" aria-hidden="true" tabindex="-1"></a>  Serif (family)          <span class="in">`[Sample]{.pfa-family-serif}`</span>          <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-family-serif}</span>
 <span id="cb24-143"><a href="#cb24-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-144"><a href="#cb24-144" aria-hidden="true" tabindex="-1"></a>  Sans-Serif (family)     <span class="in">`[Sample]{.pfa-family-sans}`</span>           Sample</span>
+<span id="cb24-144"><a href="#cb24-144" aria-hidden="true" tabindex="-1"></a>  Sans-Serif (family)     <span class="in">`[Sample]{.pfa-family-sans}`</span>           <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-family-sans}</span>
 <span id="cb24-145"><a href="#cb24-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-146"><a href="#cb24-146" aria-hidden="true" tabindex="-1"></a>  Monospace (family)      <span class="in">`[Sample]{.pfa-family-mono}`</span>           Sample</span>
-<span id="cb24-147"><a href="#cb24-147" aria-hidden="true" tabindex="-1"></a>  ------------------------------------------------------------------------</span>
+<span id="cb24-146"><a href="#cb24-146" aria-hidden="true" tabindex="-1"></a>  Monospace (family)      <span class="in">`[Sample]{.pfa-family-mono}`</span>           <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-family-mono}</span>
+<span id="cb24-147"><a href="#cb24-147" aria-hidden="true" tabindex="-1"></a>  -----------------------------------------------------------------------------------------------</span>
 <span id="cb24-148"><a href="#cb24-148" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-149"><a href="#cb24-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## Font Weights, Shapes, and Families in Fenced Divs</span></span>
 <span id="cb24-150"><a href="#cb24-150" aria-hidden="true" tabindex="-1"></a></span>
@@ -1661,7 +1641,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-159"><a href="#cb24-159" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-160"><a href="#cb24-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-161"><a href="#cb24-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-162"><a href="#cb24-162" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-162"><a href="#cb24-162" aria-hidden="true" tabindex="-1"></a>::: pfa-weight-bold</span>
 <span id="cb24-163"><a href="#cb24-163" aria-hidden="true" tabindex="-1"></a>This paragraph is in bold weight.</span>
 <span id="cb24-164"><a href="#cb24-164" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-165"><a href="#cb24-165" aria-hidden="true" tabindex="-1"></a></span>
@@ -1673,7 +1653,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-171"><a href="#cb24-171" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-172"><a href="#cb24-172" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-173"><a href="#cb24-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-174"><a href="#cb24-174" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-174"><a href="#cb24-174" aria-hidden="true" tabindex="-1"></a>::: pfa-style-smallcaps</span>
 <span id="cb24-175"><a href="#cb24-175" aria-hidden="true" tabindex="-1"></a>This paragraph is in small caps.</span>
 <span id="cb24-176"><a href="#cb24-176" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-177"><a href="#cb24-177" aria-hidden="true" tabindex="-1"></a></span>
@@ -1685,7 +1665,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-183"><a href="#cb24-183" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-184"><a href="#cb24-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-185"><a href="#cb24-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-186"><a href="#cb24-186" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-186"><a href="#cb24-186" aria-hidden="true" tabindex="-1"></a>::: pfa-family-sans</span>
 <span id="cb24-187"><a href="#cb24-187" aria-hidden="true" tabindex="-1"></a>This paragraph is in sans-serif.</span>
 <span id="cb24-188"><a href="#cb24-188" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-189"><a href="#cb24-189" aria-hidden="true" tabindex="-1"></a></span>
@@ -1935,7 +1915,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-433"><a href="#cb24-433" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-434"><a href="#cb24-434" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-435"><a href="#cb24-435" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-436"><a href="#cb24-436" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-436"><a href="#cb24-436" aria-hidden="true" tabindex="-1"></a>::: pfa-align-left</span>
 <span id="cb24-437"><a href="#cb24-437" aria-hidden="true" tabindex="-1"></a>This block of text is *left-aligned*.</span>
 <span id="cb24-438"><a href="#cb24-438" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-439"><a href="#cb24-439" aria-hidden="true" tabindex="-1"></a></span>
@@ -1947,7 +1927,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-445"><a href="#cb24-445" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-446"><a href="#cb24-446" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-447"><a href="#cb24-447" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-448"><a href="#cb24-448" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-448"><a href="#cb24-448" aria-hidden="true" tabindex="-1"></a>::: pfa-align-center</span>
 <span id="cb24-449"><a href="#cb24-449" aria-hidden="true" tabindex="-1"></a>This block of text is *center-aligned*.</span>
 <span id="cb24-450"><a href="#cb24-450" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-451"><a href="#cb24-451" aria-hidden="true" tabindex="-1"></a></span>
@@ -1959,7 +1939,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-457"><a href="#cb24-457" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-458"><a href="#cb24-458" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-459"><a href="#cb24-459" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-460"><a href="#cb24-460" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-460"><a href="#cb24-460" aria-hidden="true" tabindex="-1"></a>::: pfa-align-right</span>
 <span id="cb24-461"><a href="#cb24-461" aria-hidden="true" tabindex="-1"></a>This block of text is *right-aligned*.</span>
 <span id="cb24-462"><a href="#cb24-462" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-463"><a href="#cb24-463" aria-hidden="true" tabindex="-1"></a></span>
@@ -1973,7 +1953,7 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-471"><a href="#cb24-471" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb24-472"><a href="#cb24-472" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb24-473"><a href="#cb24-473" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-474"><a href="#cb24-474" aria-hidden="true" tabindex="-1"></a>::: {}</span>
+<span id="cb24-474"><a href="#cb24-474" aria-hidden="true" tabindex="-1"></a>::: pfa-align-center</span>
 <span id="cb24-475"><a href="#cb24-475" aria-hidden="true" tabindex="-1"></a>This block of text\</span>
 <span id="cb24-476"><a href="#cb24-476" aria-hidden="true" tabindex="-1"></a>is *center-aligned*\</span>
 <span id="cb24-477"><a href="#cb24-477" aria-hidden="true" tabindex="-1"></a>while preserving explicit line breaks.</span>
@@ -1992,107 +1972,111 @@ class="sourceCode markdown sample"><code class="sourceCode markdown"><span id="c
 <span id="cb24-490"><a href="#cb24-490" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-491"><a href="#cb24-491" aria-hidden="true" tabindex="-1"></a><span class="fu">### Bracketed Span Composition</span></span>
 <span id="cb24-492"><a href="#cb24-492" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-493"><a href="#cb24-493" aria-hidden="true" tabindex="-1"></a>  -----------------------------------------------------------------------------------------------------------------------------------</span>
+<span id="cb24-493"><a href="#cb24-493" aria-hidden="true" tabindex="-1"></a>  -------------------------------------------------------------------------------------------------------------------------------</span>
 <span id="cb24-494"><a href="#cb24-494" aria-hidden="true" tabindex="-1"></a>  Style                Syntax                                                                     Output</span>
-<span id="cb24-495"><a href="#cb24-495" aria-hidden="true" tabindex="-1"></a>  -------------------- -------------------------------------------------------------------------- -----------------------------------</span>
-<span id="cb24-496"><a href="#cb24-496" aria-hidden="true" tabindex="-1"></a>  Bold Sans-Serif      <span class="in">`[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color=&quot;red&quot;}`</span>   <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{style=&quot;color: #FF0000;&quot;}</span>
-<span id="cb24-497"><a href="#cb24-497" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-498"><a href="#cb24-498" aria-hidden="true" tabindex="-1"></a>  Italic Monospace     <span class="in">`[Sample]{.pfa-style-italic .pfa-family-mono .pfa-size-s}`</span>                 Sample</span>
+<span id="cb24-495"><a href="#cb24-495" aria-hidden="true" tabindex="-1"></a>  -------------------- -------------------------------------------------------------------------- -------------------------------</span>
+<span id="cb24-496"><a href="#cb24-496" aria-hidden="true" tabindex="-1"></a>  Bold Sans-Serif      <span class="in">`[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color=&quot;red&quot;}`</span>   <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-weight-bold</span>
+<span id="cb24-497"><a href="#cb24-497" aria-hidden="true" tabindex="-1"></a>                                                                                                  .pfa-family-sans .pfa-size-l</span>
+<span id="cb24-498"><a href="#cb24-498" aria-hidden="true" tabindex="-1"></a>                                                                                                  style=&quot;color: #FF0000;&quot;}</span>
 <span id="cb24-499"><a href="#cb24-499" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-500"><a href="#cb24-500" aria-hidden="true" tabindex="-1"></a>  Small Caps, Colored  <span class="in">`[Sample]{.pfa-style-smallcaps pfa-color=&quot;forestgreen&quot;}`</span>                   <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{style=&quot;color: #228B22;&quot;}</span>
-<span id="cb24-501"><a href="#cb24-501" aria-hidden="true" tabindex="-1"></a>  -----------------------------------------------------------------------------------------------------------------------------------</span>
+<span id="cb24-500"><a href="#cb24-500" aria-hidden="true" tabindex="-1"></a>  Italic Monospace     <span class="in">`[Sample]{.pfa-style-italic .pfa-family-mono .pfa-size-s}`</span>                 <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-italic</span>
+<span id="cb24-501"><a href="#cb24-501" aria-hidden="true" tabindex="-1"></a>                                                                                                  .pfa-family-mono .pfa-size-s}</span>
 <span id="cb24-502"><a href="#cb24-502" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-503"><a href="#cb24-503" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fenced Div Composition</span></span>
-<span id="cb24-504"><a href="#cb24-504" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-505"><a href="#cb24-505" aria-hidden="true" tabindex="-1"></a>Multiple utilities can also be applied to Fenced Divs to control</span>
-<span id="cb24-506"><a href="#cb24-506" aria-hidden="true" tabindex="-1"></a>alignment, typography, and color simultaneously. The resulting block</span>
-<span id="cb24-507"><a href="#cb24-507" aria-hidden="true" tabindex="-1"></a>inherits all specified styles while preserving Pandoc&#39;s standard</span>
-<span id="cb24-508"><a href="#cb24-508" aria-hidden="true" tabindex="-1"></a>attribute behavior.</span>
-<span id="cb24-509"><a href="#cb24-509" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-510"><a href="#cb24-510" aria-hidden="true" tabindex="-1"></a><span class="in">``` markdown</span></span>
-<span id="cb24-511"><a href="#cb24-511" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-center .pfa-family-sans .pfa-weight-bold .pfa-size-l pfa-color=&quot;midnightblue&quot;}</span>
-<span id="cb24-512"><a href="#cb24-512" aria-hidden="true" tabindex="-1"></a>A centered, bold, sans-serif, large, midnight-blue Fenced Div demonstrating multiple combined utilities from the filter.</span>
-<span id="cb24-513"><a href="#cb24-513" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-514"><a href="#cb24-514" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-515"><a href="#cb24-515" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-516"><a href="#cb24-516" aria-hidden="true" tabindex="-1"></a>::: {style=&quot;color: #191970;&quot;}</span>
-<span id="cb24-517"><a href="#cb24-517" aria-hidden="true" tabindex="-1"></a>A centered, bold, sans-serif, large, midnight-blue Fenced Div</span>
-<span id="cb24-518"><a href="#cb24-518" aria-hidden="true" tabindex="-1"></a>demonstrating multiple combined utilities from the filter.</span>
-<span id="cb24-519"><a href="#cb24-519" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb24-520"><a href="#cb24-520" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-521"><a href="#cb24-521" aria-hidden="true" tabindex="-1"></a><span class="fu">## Legacy Aliases (Deprecated)</span></span>
-<span id="cb24-522"><a href="#cb24-522" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-523"><a href="#cb24-523" aria-hidden="true" tabindex="-1"></a>**Warning:** Legacy aliases are deprecated. They are retained strictly</span>
-<span id="cb24-524"><a href="#cb24-524" aria-hidden="true" tabindex="-1"></a>for backward compatibility and will be entirely removed in the next</span>
-<span id="cb24-525"><a href="#cb24-525" aria-hidden="true" tabindex="-1"></a>major release. New documents should use the <span class="in">`pfa-*`</span> namespaces going</span>
-<span id="cb24-526"><a href="#cb24-526" aria-hidden="true" tabindex="-1"></a>forward.</span>
-<span id="cb24-527"><a href="#cb24-527" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-528"><a href="#cb24-528" aria-hidden="true" tabindex="-1"></a><span class="fu">### Font Sizing Aliases</span></span>
-<span id="cb24-529"><a href="#cb24-529" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-530"><a href="#cb24-530" aria-hidden="true" tabindex="-1"></a>  Legacy Class   Modern Class</span>
-<span id="cb24-531"><a href="#cb24-531" aria-hidden="true" tabindex="-1"></a>  -------------- -------------------</span>
-<span id="cb24-532"><a href="#cb24-532" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xsmall`</span>       <span class="in">`pfa-text-xs`</span></span>
-<span id="cb24-533"><a href="#cb24-533" aria-hidden="true" tabindex="-1"></a>  <span class="in">`small`</span>        <span class="in">`pfa-text-s`</span></span>
-<span id="cb24-534"><a href="#cb24-534" aria-hidden="true" tabindex="-1"></a>  <span class="in">`normal`</span>       <span class="in">`pfa-text-normal`</span></span>
-<span id="cb24-535"><a href="#cb24-535" aria-hidden="true" tabindex="-1"></a>  <span class="in">`large`</span>        <span class="in">`pfa-text-l`</span></span>
-<span id="cb24-536"><a href="#cb24-536" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xlarge`</span>       <span class="in">`pfa-text-xl`</span></span>
-<span id="cb24-537"><a href="#cb24-537" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xxlarge`</span>      <span class="in">`pfa-text-2xl`</span></span>
-<span id="cb24-538"><a href="#cb24-538" aria-hidden="true" tabindex="-1"></a>  <span class="in">`huge`</span>         <span class="in">`pfa-text-3xl`</span></span>
-<span id="cb24-539"><a href="#cb24-539" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-540"><a href="#cb24-540" aria-hidden="true" tabindex="-1"></a><span class="fu">### Font Weight, Shape, and Family Aliases</span></span>
-<span id="cb24-541"><a href="#cb24-541" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-542"><a href="#cb24-542" aria-hidden="true" tabindex="-1"></a>  Legacy Class   Shorthand   Modern Class</span>
-<span id="cb24-543"><a href="#cb24-543" aria-hidden="true" tabindex="-1"></a>  -------------- ----------- ----------------------</span>
-<span id="cb24-544"><a href="#cb24-544" aria-hidden="true" tabindex="-1"></a>  <span class="in">`bold`</span>         <span class="in">`bf`</span>        <span class="in">`pfa-font-bold`</span></span>
-<span id="cb24-545"><a href="#cb24-545" aria-hidden="true" tabindex="-1"></a>  <span class="in">`emphasis`</span>     <span class="in">`em`</span>        <span class="in">`pfa-font-emphasis`</span></span>
-<span id="cb24-546"><a href="#cb24-546" aria-hidden="true" tabindex="-1"></a>  <span class="in">`italic`</span>       <span class="in">`it`</span>        <span class="in">`pfa-font-italic`</span></span>
-<span id="cb24-547"><a href="#cb24-547" aria-hidden="true" tabindex="-1"></a>  <span class="in">`medium`</span>       <span class="in">`md`</span>        <span class="in">`pfa-font-medium`</span></span>
-<span id="cb24-548"><a href="#cb24-548" aria-hidden="true" tabindex="-1"></a>  <span class="in">`monospace`</span>    <span class="in">`tt`</span>        <span class="in">`pfa-font-mono`</span></span>
-<span id="cb24-549"><a href="#cb24-549" aria-hidden="true" tabindex="-1"></a>  <span class="in">`normalfont`</span>   <span class="in">`nf`</span>        <span class="in">`pfa-font-normal`</span></span>
-<span id="cb24-550"><a href="#cb24-550" aria-hidden="true" tabindex="-1"></a>  <span class="in">`sans`</span>         <span class="in">`sf`</span>        <span class="in">`pfa-font-sans`</span></span>
-<span id="cb24-551"><a href="#cb24-551" aria-hidden="true" tabindex="-1"></a>  <span class="in">`serif`</span>        <span class="in">`rm`</span>        <span class="in">`pfa-font-serif`</span></span>
-<span id="cb24-552"><a href="#cb24-552" aria-hidden="true" tabindex="-1"></a>  <span class="in">`slanted`</span>      <span class="in">`sl`</span>        <span class="in">`pfa-font-slanted`</span></span>
-<span id="cb24-553"><a href="#cb24-553" aria-hidden="true" tabindex="-1"></a>  <span class="in">`smallcaps`</span>    <span class="in">`sc`</span>        <span class="in">`pfa-font-smallcaps`</span></span>
-<span id="cb24-554"><a href="#cb24-554" aria-hidden="true" tabindex="-1"></a>  <span class="in">`upright`</span>      <span class="in">`up`</span>        <span class="in">`pfa-font-upright`</span></span>
-<span id="cb24-555"><a href="#cb24-555" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-556"><a href="#cb24-556" aria-hidden="true" tabindex="-1"></a><span class="fu">### Alignment Aliases</span></span>
-<span id="cb24-557"><a href="#cb24-557" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-558"><a href="#cb24-558" aria-hidden="true" tabindex="-1"></a>  Legacy Class    Modern Class</span>
-<span id="cb24-559"><a href="#cb24-559" aria-hidden="true" tabindex="-1"></a>  --------------- --------------------</span>
-<span id="cb24-560"><a href="#cb24-560" aria-hidden="true" tabindex="-1"></a>  <span class="in">`centering`</span>     <span class="in">`pfa-align-center`</span></span>
-<span id="cb24-561"><a href="#cb24-561" aria-hidden="true" tabindex="-1"></a>  <span class="in">`raggedleft`</span>    <span class="in">`pfa-align-right`</span></span>
-<span id="cb24-562"><a href="#cb24-562" aria-hidden="true" tabindex="-1"></a>  <span class="in">`raggedright`</span>   <span class="in">`pfa-align-left`</span></span>
-<span id="cb24-563"><a href="#cb24-563" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-564"><a href="#cb24-564" aria-hidden="true" tabindex="-1"></a><span class="fu">### Text Decoration Aliases</span></span>
-<span id="cb24-565"><a href="#cb24-565" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-566"><a href="#cb24-566" aria-hidden="true" tabindex="-1"></a>  Legacy Class   Shorthand   Modern Class</span>
-<span id="cb24-567"><a href="#cb24-567" aria-hidden="true" tabindex="-1"></a>  -------------- ----------- -------------------------</span>
-<span id="cb24-568"><a href="#cb24-568" aria-hidden="true" tabindex="-1"></a>  <span class="in">`uline`</span>        <span class="in">`u`</span>         <span class="in">`pfa-text-uline`</span></span>
-<span id="cb24-569"><a href="#cb24-569" aria-hidden="true" tabindex="-1"></a>  <span class="in">`uuline`</span>       <span class="in">`uu`</span>        <span class="in">`pfa-text-uline-double`</span></span>
-<span id="cb24-570"><a href="#cb24-570" aria-hidden="true" tabindex="-1"></a>  <span class="in">`dashuline`</span>    <span class="in">`dau`</span>       <span class="in">`pfa-text-uline-dashed`</span></span>
-<span id="cb24-571"><a href="#cb24-571" aria-hidden="true" tabindex="-1"></a>  <span class="in">`dotuline`</span>     <span class="in">`dou`</span>       <span class="in">`pfa-text-uline-dotted`</span></span>
-<span id="cb24-572"><a href="#cb24-572" aria-hidden="true" tabindex="-1"></a>  <span class="in">`uwave`</span>        <span class="in">`uw`</span>        <span class="in">`pfa-text-uline-wave`</span></span>
-<span id="cb24-573"><a href="#cb24-573" aria-hidden="true" tabindex="-1"></a>  <span class="in">`sout`</span>         <span class="in">`so`</span>        <span class="in">`pfa-text-strikeout`</span></span>
-<span id="cb24-574"><a href="#cb24-574" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-575"><a href="#cb24-575" aria-hidden="true" tabindex="-1"></a><span class="fu">## Removed Classes</span></span>
-<span id="cb24-576"><a href="#cb24-576" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-577"><a href="#cb24-577" aria-hidden="true" tabindex="-1"></a>The following legacy classes were removed in version 2.0.0 and are no</span>
-<span id="cb24-578"><a href="#cb24-578" aria-hidden="true" tabindex="-1"></a>longer recognized by the filter. Existing documents should be updated to</span>
-<span id="cb24-579"><a href="#cb24-579" aria-hidden="true" tabindex="-1"></a>use the replacement classes shown below.</span>
+<span id="cb24-503"><a href="#cb24-503" aria-hidden="true" tabindex="-1"></a>  Small Caps, Colored  <span class="in">`[Sample]{.pfa-style-smallcaps pfa-color=&quot;forestgreen&quot;}`</span>                   <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{.pfa-style-smallcaps</span>
+<span id="cb24-504"><a href="#cb24-504" aria-hidden="true" tabindex="-1"></a>                                                                                                  style=&quot;color: #228B22;&quot;}</span>
+<span id="cb24-505"><a href="#cb24-505" aria-hidden="true" tabindex="-1"></a>  -------------------------------------------------------------------------------------------------------------------------------</span>
+<span id="cb24-506"><a href="#cb24-506" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-507"><a href="#cb24-507" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fenced Div Composition</span></span>
+<span id="cb24-508"><a href="#cb24-508" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-509"><a href="#cb24-509" aria-hidden="true" tabindex="-1"></a>Multiple utilities can also be applied to Fenced Divs to control</span>
+<span id="cb24-510"><a href="#cb24-510" aria-hidden="true" tabindex="-1"></a>alignment, typography, and color simultaneously. The resulting block</span>
+<span id="cb24-511"><a href="#cb24-511" aria-hidden="true" tabindex="-1"></a>inherits all specified styles while preserving Pandoc&#39;s standard</span>
+<span id="cb24-512"><a href="#cb24-512" aria-hidden="true" tabindex="-1"></a>attribute behavior.</span>
+<span id="cb24-513"><a href="#cb24-513" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-514"><a href="#cb24-514" aria-hidden="true" tabindex="-1"></a><span class="in">``` markdown</span></span>
+<span id="cb24-515"><a href="#cb24-515" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-center .pfa-family-sans .pfa-weight-bold .pfa-size-l pfa-color=&quot;midnightblue&quot;}</span>
+<span id="cb24-516"><a href="#cb24-516" aria-hidden="true" tabindex="-1"></a>A centered, bold, sans-serif, large, midnight-blue Fenced Div demonstrating multiple combined utilities from the filter.</span>
+<span id="cb24-517"><a href="#cb24-517" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-518"><a href="#cb24-518" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-519"><a href="#cb24-519" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-520"><a href="#cb24-520" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-center .pfa-family-sans .pfa-weight-bold .pfa-size-l style=&quot;color: #191970;&quot;}</span>
+<span id="cb24-521"><a href="#cb24-521" aria-hidden="true" tabindex="-1"></a>A centered, bold, sans-serif, large, midnight-blue Fenced Div</span>
+<span id="cb24-522"><a href="#cb24-522" aria-hidden="true" tabindex="-1"></a>demonstrating multiple combined utilities from the filter.</span>
+<span id="cb24-523"><a href="#cb24-523" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb24-524"><a href="#cb24-524" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-525"><a href="#cb24-525" aria-hidden="true" tabindex="-1"></a><span class="fu">## Legacy Aliases (Deprecated)</span></span>
+<span id="cb24-526"><a href="#cb24-526" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-527"><a href="#cb24-527" aria-hidden="true" tabindex="-1"></a>**Warning:** Legacy aliases are deprecated. They are retained strictly</span>
+<span id="cb24-528"><a href="#cb24-528" aria-hidden="true" tabindex="-1"></a>for backward compatibility and will be entirely removed in the next</span>
+<span id="cb24-529"><a href="#cb24-529" aria-hidden="true" tabindex="-1"></a>major release. New documents should use the <span class="in">`pfa-*`</span> namespaces going</span>
+<span id="cb24-530"><a href="#cb24-530" aria-hidden="true" tabindex="-1"></a>forward.</span>
+<span id="cb24-531"><a href="#cb24-531" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-532"><a href="#cb24-532" aria-hidden="true" tabindex="-1"></a><span class="fu">### Font Sizing Aliases</span></span>
+<span id="cb24-533"><a href="#cb24-533" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-534"><a href="#cb24-534" aria-hidden="true" tabindex="-1"></a>  Legacy Class   Modern Class</span>
+<span id="cb24-535"><a href="#cb24-535" aria-hidden="true" tabindex="-1"></a>  -------------- -------------------</span>
+<span id="cb24-536"><a href="#cb24-536" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xsmall`</span>       <span class="in">`pfa-text-xs`</span></span>
+<span id="cb24-537"><a href="#cb24-537" aria-hidden="true" tabindex="-1"></a>  <span class="in">`small`</span>        <span class="in">`pfa-text-s`</span></span>
+<span id="cb24-538"><a href="#cb24-538" aria-hidden="true" tabindex="-1"></a>  <span class="in">`normal`</span>       <span class="in">`pfa-text-normal`</span></span>
+<span id="cb24-539"><a href="#cb24-539" aria-hidden="true" tabindex="-1"></a>  <span class="in">`large`</span>        <span class="in">`pfa-text-l`</span></span>
+<span id="cb24-540"><a href="#cb24-540" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xlarge`</span>       <span class="in">`pfa-text-xl`</span></span>
+<span id="cb24-541"><a href="#cb24-541" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xxlarge`</span>      <span class="in">`pfa-text-2xl`</span></span>
+<span id="cb24-542"><a href="#cb24-542" aria-hidden="true" tabindex="-1"></a>  <span class="in">`huge`</span>         <span class="in">`pfa-text-3xl`</span></span>
+<span id="cb24-543"><a href="#cb24-543" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-544"><a href="#cb24-544" aria-hidden="true" tabindex="-1"></a><span class="fu">### Font Weight, Shape, and Family Aliases</span></span>
+<span id="cb24-545"><a href="#cb24-545" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-546"><a href="#cb24-546" aria-hidden="true" tabindex="-1"></a>  Legacy Class   Shorthand   Modern Class</span>
+<span id="cb24-547"><a href="#cb24-547" aria-hidden="true" tabindex="-1"></a>  -------------- ----------- ----------------------</span>
+<span id="cb24-548"><a href="#cb24-548" aria-hidden="true" tabindex="-1"></a>  <span class="in">`bold`</span>         <span class="in">`bf`</span>        <span class="in">`pfa-font-bold`</span></span>
+<span id="cb24-549"><a href="#cb24-549" aria-hidden="true" tabindex="-1"></a>  <span class="in">`emphasis`</span>     <span class="in">`em`</span>        <span class="in">`pfa-font-emphasis`</span></span>
+<span id="cb24-550"><a href="#cb24-550" aria-hidden="true" tabindex="-1"></a>  <span class="in">`italic`</span>       <span class="in">`it`</span>        <span class="in">`pfa-font-italic`</span></span>
+<span id="cb24-551"><a href="#cb24-551" aria-hidden="true" tabindex="-1"></a>  <span class="in">`medium`</span>       <span class="in">`md`</span>        <span class="in">`pfa-font-medium`</span></span>
+<span id="cb24-552"><a href="#cb24-552" aria-hidden="true" tabindex="-1"></a>  <span class="in">`monospace`</span>    <span class="in">`tt`</span>        <span class="in">`pfa-font-mono`</span></span>
+<span id="cb24-553"><a href="#cb24-553" aria-hidden="true" tabindex="-1"></a>  <span class="in">`normalfont`</span>   <span class="in">`nf`</span>        <span class="in">`pfa-font-normal`</span></span>
+<span id="cb24-554"><a href="#cb24-554" aria-hidden="true" tabindex="-1"></a>  <span class="in">`sans`</span>         <span class="in">`sf`</span>        <span class="in">`pfa-font-sans`</span></span>
+<span id="cb24-555"><a href="#cb24-555" aria-hidden="true" tabindex="-1"></a>  <span class="in">`serif`</span>        <span class="in">`rm`</span>        <span class="in">`pfa-font-serif`</span></span>
+<span id="cb24-556"><a href="#cb24-556" aria-hidden="true" tabindex="-1"></a>  <span class="in">`slanted`</span>      <span class="in">`sl`</span>        <span class="in">`pfa-font-slanted`</span></span>
+<span id="cb24-557"><a href="#cb24-557" aria-hidden="true" tabindex="-1"></a>  <span class="in">`smallcaps`</span>    <span class="in">`sc`</span>        <span class="in">`pfa-font-smallcaps`</span></span>
+<span id="cb24-558"><a href="#cb24-558" aria-hidden="true" tabindex="-1"></a>  <span class="in">`upright`</span>      <span class="in">`up`</span>        <span class="in">`pfa-font-upright`</span></span>
+<span id="cb24-559"><a href="#cb24-559" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-560"><a href="#cb24-560" aria-hidden="true" tabindex="-1"></a><span class="fu">### Alignment Aliases</span></span>
+<span id="cb24-561"><a href="#cb24-561" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-562"><a href="#cb24-562" aria-hidden="true" tabindex="-1"></a>  Legacy Class    Modern Class</span>
+<span id="cb24-563"><a href="#cb24-563" aria-hidden="true" tabindex="-1"></a>  --------------- --------------------</span>
+<span id="cb24-564"><a href="#cb24-564" aria-hidden="true" tabindex="-1"></a>  <span class="in">`centering`</span>     <span class="in">`pfa-align-center`</span></span>
+<span id="cb24-565"><a href="#cb24-565" aria-hidden="true" tabindex="-1"></a>  <span class="in">`raggedleft`</span>    <span class="in">`pfa-align-right`</span></span>
+<span id="cb24-566"><a href="#cb24-566" aria-hidden="true" tabindex="-1"></a>  <span class="in">`raggedright`</span>   <span class="in">`pfa-align-left`</span></span>
+<span id="cb24-567"><a href="#cb24-567" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-568"><a href="#cb24-568" aria-hidden="true" tabindex="-1"></a><span class="fu">### Text Decoration Aliases</span></span>
+<span id="cb24-569"><a href="#cb24-569" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-570"><a href="#cb24-570" aria-hidden="true" tabindex="-1"></a>  Legacy Class   Shorthand   Modern Class</span>
+<span id="cb24-571"><a href="#cb24-571" aria-hidden="true" tabindex="-1"></a>  -------------- ----------- -------------------------</span>
+<span id="cb24-572"><a href="#cb24-572" aria-hidden="true" tabindex="-1"></a>  <span class="in">`uline`</span>        <span class="in">`u`</span>         <span class="in">`pfa-text-uline`</span></span>
+<span id="cb24-573"><a href="#cb24-573" aria-hidden="true" tabindex="-1"></a>  <span class="in">`uuline`</span>       <span class="in">`uu`</span>        <span class="in">`pfa-text-uline-double`</span></span>
+<span id="cb24-574"><a href="#cb24-574" aria-hidden="true" tabindex="-1"></a>  <span class="in">`dashuline`</span>    <span class="in">`dau`</span>       <span class="in">`pfa-text-uline-dashed`</span></span>
+<span id="cb24-575"><a href="#cb24-575" aria-hidden="true" tabindex="-1"></a>  <span class="in">`dotuline`</span>     <span class="in">`dou`</span>       <span class="in">`pfa-text-uline-dotted`</span></span>
+<span id="cb24-576"><a href="#cb24-576" aria-hidden="true" tabindex="-1"></a>  <span class="in">`uwave`</span>        <span class="in">`uw`</span>        <span class="in">`pfa-text-uline-wave`</span></span>
+<span id="cb24-577"><a href="#cb24-577" aria-hidden="true" tabindex="-1"></a>  <span class="in">`sout`</span>         <span class="in">`so`</span>        <span class="in">`pfa-text-strikeout`</span></span>
+<span id="cb24-578"><a href="#cb24-578" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-579"><a href="#cb24-579" aria-hidden="true" tabindex="-1"></a><span class="fu">## Removed Classes</span></span>
 <span id="cb24-580"><a href="#cb24-580" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-581"><a href="#cb24-581" aria-hidden="true" tabindex="-1"></a>  Removed Class   Shorthand   Removed In   Replacement</span>
-<span id="cb24-582"><a href="#cb24-582" aria-hidden="true" tabindex="-1"></a>  --------------- ----------- ------------ ----------------------</span>
-<span id="cb24-583"><a href="#cb24-583" aria-hidden="true" tabindex="-1"></a>  <span class="in">`center`</span>        ---         2.0.0        <span class="in">`pfa-align-center`</span></span>
-<span id="cb24-584"><a href="#cb24-584" aria-hidden="true" tabindex="-1"></a>  <span class="in">`flushleft`</span>     ---         2.0.0        <span class="in">`pfa-align-left`</span></span>
-<span id="cb24-585"><a href="#cb24-585" aria-hidden="true" tabindex="-1"></a>  <span class="in">`flushright`</span>    ---         2.0.0        <span class="in">`pfa-align-right`</span></span>
-<span id="cb24-586"><a href="#cb24-586" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xout`</span>          <span class="in">`xo`</span>        2.0.0        <span class="in">`pfa-text-strikeout`</span></span>
-<span id="cb24-587"><a href="#cb24-587" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-588"><a href="#cb24-588" aria-hidden="true" tabindex="-1"></a><span class="ot">[^1]: </span>HTML output requires the companion fonts-and-alignment.css</span>
-<span id="cb24-589"><a href="#cb24-589" aria-hidden="true" tabindex="-1"></a>    stylesheet.</span>
-<span id="cb24-590"><a href="#cb24-590" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-591"><a href="#cb24-591" aria-hidden="true" tabindex="-1"></a><span class="ot">[^2]: </span>Three-digit shorthand expands by duplicating each single</span>
-<span id="cb24-592"><a href="#cb24-592" aria-hidden="true" tabindex="-1"></a>    hexadecimal digit per RGB channel (e.g., &#39;#666&#39; expands to</span>
-<span id="cb24-593"><a href="#cb24-593" aria-hidden="true" tabindex="-1"></a>    &#39;#666666&#39;).</span></code></pre></div>
+<span id="cb24-581"><a href="#cb24-581" aria-hidden="true" tabindex="-1"></a>The following legacy classes were removed in version 2.0.0 and are no</span>
+<span id="cb24-582"><a href="#cb24-582" aria-hidden="true" tabindex="-1"></a>longer recognized by the filter. Existing documents should be updated to</span>
+<span id="cb24-583"><a href="#cb24-583" aria-hidden="true" tabindex="-1"></a>use the replacement classes shown below.</span>
+<span id="cb24-584"><a href="#cb24-584" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-585"><a href="#cb24-585" aria-hidden="true" tabindex="-1"></a>  Removed Class   Shorthand   Removed In   Replacement</span>
+<span id="cb24-586"><a href="#cb24-586" aria-hidden="true" tabindex="-1"></a>  --------------- ----------- ------------ ----------------------</span>
+<span id="cb24-587"><a href="#cb24-587" aria-hidden="true" tabindex="-1"></a>  <span class="in">`center`</span>        ---         2.0.0        <span class="in">`pfa-align-center`</span></span>
+<span id="cb24-588"><a href="#cb24-588" aria-hidden="true" tabindex="-1"></a>  <span class="in">`flushleft`</span>     ---         2.0.0        <span class="in">`pfa-align-left`</span></span>
+<span id="cb24-589"><a href="#cb24-589" aria-hidden="true" tabindex="-1"></a>  <span class="in">`flushright`</span>    ---         2.0.0        <span class="in">`pfa-align-right`</span></span>
+<span id="cb24-590"><a href="#cb24-590" aria-hidden="true" tabindex="-1"></a>  <span class="in">`xout`</span>          <span class="in">`xo`</span>        2.0.0        <span class="in">`pfa-text-strikeout`</span></span>
+<span id="cb24-591"><a href="#cb24-591" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-592"><a href="#cb24-592" aria-hidden="true" tabindex="-1"></a><span class="ot">[^1]: </span>HTML output requires the companion fonts-and-alignment.css</span>
+<span id="cb24-593"><a href="#cb24-593" aria-hidden="true" tabindex="-1"></a>    stylesheet.</span>
+<span id="cb24-594"><a href="#cb24-594" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-595"><a href="#cb24-595" aria-hidden="true" tabindex="-1"></a><span class="ot">[^2]: </span>Three-digit shorthand expands by duplicating each single</span>
+<span id="cb24-596"><a href="#cb24-596" aria-hidden="true" tabindex="-1"></a>    hexadecimal digit per RGB channel (e.g., &#39;#666&#39; expands to</span>
+<span id="cb24-597"><a href="#cb24-597" aria-hidden="true" tabindex="-1"></a>    &#39;#666666&#39;).</span></code></pre></div>
 <h2 id="Code">Code</h2>
 <p><a href="fonts-and-alignment.lua">fonts-and-alignment.lua</a></p>
 <div class="sourceCode" id="fonts-and-alignment.lua"><pre

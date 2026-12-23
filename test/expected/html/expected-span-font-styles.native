@@ -99,7 +99,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-weight-bold}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-weight-bold" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -180,7 +180,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-weight-medium}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-weight-medium" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -253,7 +253,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-weight-normal}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-weight-normal" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -335,7 +335,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-style-italic}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-style-italic" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -416,7 +416,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-style-slanted}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-style-slanted" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -489,7 +489,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-style-upright}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-style-upright" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -564,7 +564,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-style-emph}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-style-emph" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -645,7 +645,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-style-smallcaps}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-style-smallcaps" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -724,7 +724,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-family-serif}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-family-serif" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -805,7 +805,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-family-sans}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-family-sans" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"
@@ -884,7 +884,7 @@
     "[Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]{.pfa-family-mono}"
 , Para
     [ Span
-        ( "" , [] , [] )
+        ( "" , [ "pfa-family-mono" ] , [] )
         [ Str "Lorem"
         , Space
         , Str "ipsum"

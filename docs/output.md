@@ -29,7 +29,7 @@ Spans](https://pandoc.org/demo/example33/8.18-divs-and-spans.html).
 [This is a line of text in extra extra large font.]{.pfa-size-2xl}
 ```
 
-This is a line of text in extra extra large font.
+[This is a line of text in extra extra large font.]{.pfa-size-2xl}
 
 ``` markdown
 ::: {.pfa-size-2xl}
@@ -37,7 +37,7 @@ This multiline block showcases the filters's capability to apply extra extra lar
 :::
 ```
 
-::: {}
+::: pfa-size-2xl
 This multiline block showcases the filters's capability to apply extra
 extra large font to an entire section of text by wrapping the content in
 a Fenced Div.
@@ -50,27 +50,27 @@ relative to the document's base/normal font size. The *LaTeX Reference*
 column is provided for descriptive purposes, as these labels are not
 native to Typst or HTML/CSS.
 
-  -----------------------------------------------------------------------
+  -------------------------------------------------------------------------------
   LaTeX Reference   Syntax                           Output
-  ----------------- -------------------------------- --------------------
-  tiny              `[Sample]{.pfa-size-3xs}`        Sample
+  ----------------- -------------------------------- ----------------------------
+  tiny              `[Sample]{.pfa-size-3xs}`        [Sample]{.pfa-size-3xs}
 
-  scriptsize        `[Sample]{.pfa-size-2xs}`        Sample
+  scriptsize        `[Sample]{.pfa-size-2xs}`        [Sample]{.pfa-size-2xs}
 
-  footnotesize      `[Sample]{.pfa-size-xs}`         Sample
+  footnotesize      `[Sample]{.pfa-size-xs}`         [Sample]{.pfa-size-xs}
 
-  small             `[Sample]{.pfa-size-s}`          Sample
+  small             `[Sample]{.pfa-size-s}`          [Sample]{.pfa-size-s}
 
-  normal            `[Sample]{.pfa-size-normal}`     Sample
+  normal            `[Sample]{.pfa-size-normal}`     [Sample]{.pfa-size-normal}
 
-  large             `[Sample]{.pfa-size-l}`          Sample
+  large             `[Sample]{.pfa-size-l}`          [Sample]{.pfa-size-l}
 
-  Large             `[Sample]{.pfa-size-xl}`         Sample
+  Large             `[Sample]{.pfa-size-xl}`         [Sample]{.pfa-size-xl}
 
-  LARGE             `[Sample]{.pfa-size-2xl}`        Sample
+  LARGE             `[Sample]{.pfa-size-2xl}`        [Sample]{.pfa-size-2xl}
 
-  huge              `[Sample]{.pfa-size-3xl}`        Sample
-  -----------------------------------------------------------------------
+  huge              `[Sample]{.pfa-size-3xl}`        [Sample]{.pfa-size-3xl}
+  -------------------------------------------------------------------------------
 
 ## Font Sizing in Fenced Divs
 
@@ -85,7 +85,7 @@ This paragraph renders at the *extra small* font size.
 :::
 ```
 
-::: {}
+::: pfa-size-xs
 This paragraph renders at the *extra small* font size.
 :::
 
@@ -97,7 +97,7 @@ This paragraph renders at the *normal* font size.
 :::
 ```
 
-::: {}
+::: pfa-size-normal
 This paragraph renders at the *normal* font size.
 :::
 
@@ -109,7 +109,7 @@ This paragraph renders at the *large* font size.
 :::
 ```
 
-::: {}
+::: pfa-size-l
 This paragraph renders at the *large* font size.
 :::
 
@@ -120,31 +120,31 @@ Spans. These styles are mapped to equivalent rendering properties across
 all formats to ensure consistent output, regardless of the underlying
 engine.
 
-  ------------------------------------------------------------------------
+  -----------------------------------------------------------------------------------------------
   Typographic Style       Syntax                                 Output
-  ----------------------- -------------------------------------- ---------
-  Normal (weight)         `[Sample]{.pfa-weight-normal}`         Sample
+  ----------------------- -------------------------------------- --------------------------------
+  Normal (weight)         `[Sample]{.pfa-weight-normal}`         [Sample]{.pfa-weight-normal}
 
-  Medium (weight)         `[Sample]{.pfa-weight-medium}`         Sample
+  Medium (weight)         `[Sample]{.pfa-weight-medium}`         [Sample]{.pfa-weight-medium}
 
-  Bold (weight)           `[Sample]{.pfa-weight-bold}`           Sample
+  Bold (weight)           `[Sample]{.pfa-weight-bold}`           [Sample]{.pfa-weight-bold}
 
-  Emphasis (style)        `[Sample]{.pfa-style-emph}`            Sample
+  Emphasis (style)        `[Sample]{.pfa-style-emph}`            [Sample]{.pfa-style-emph}
 
-  Upright (style)         `[Sample]{.pfa-style-upright}`         Sample
+  Upright (style)         `[Sample]{.pfa-style-upright}`         [Sample]{.pfa-style-upright}
 
-  Italic (style)          `[Sample]{.pfa-style-italic}`          Sample
+  Italic (style)          `[Sample]{.pfa-style-italic}`          [Sample]{.pfa-style-italic}
 
-  Slanted (style)         `[Sample]{.pfa-style-slanted}`         Sample
+  Slanted (style)         `[Sample]{.pfa-style-slanted}`         [Sample]{.pfa-style-slanted}
 
-  Small Caps (style)      `[Sample]{.pfa-style-smallcaps}`       Sample
+  Small Caps (style)      `[Sample]{.pfa-style-smallcaps}`       [Sample]{.pfa-style-smallcaps}
 
-  Serif (family)          `[Sample]{.pfa-family-serif}`          Sample
+  Serif (family)          `[Sample]{.pfa-family-serif}`          [Sample]{.pfa-family-serif}
 
-  Sans-Serif (family)     `[Sample]{.pfa-family-sans}`           Sample
+  Sans-Serif (family)     `[Sample]{.pfa-family-sans}`           [Sample]{.pfa-family-sans}
 
-  Monospace (family)      `[Sample]{.pfa-family-mono}`           Sample
-  ------------------------------------------------------------------------
+  Monospace (family)      `[Sample]{.pfa-family-mono}`           [Sample]{.pfa-family-mono}
+  -----------------------------------------------------------------------------------------------
 
 ## Font Weights, Shapes, and Families in Fenced Divs
 
@@ -159,7 +159,7 @@ This paragraph is in bold weight.
 :::
 ```
 
-::: {}
+::: pfa-weight-bold
 This paragraph is in bold weight.
 :::
 
@@ -171,7 +171,7 @@ This paragraph is in small caps.
 :::
 ```
 
-::: {}
+::: pfa-style-smallcaps
 This paragraph is in small caps.
 :::
 
@@ -183,7 +183,7 @@ This paragraph is in sans-serif.
 :::
 ```
 
-::: {}
+::: pfa-family-sans
 This paragraph is in sans-serif.
 :::
 
@@ -433,7 +433,7 @@ This block of text is *left-aligned*.
 :::
 ```
 
-::: {}
+::: pfa-align-left
 This block of text is *left-aligned*.
 :::
 
@@ -445,7 +445,7 @@ This block of text is *center-aligned*.
 :::
 ```
 
-::: {}
+::: pfa-align-center
 This block of text is *center-aligned*.
 :::
 
@@ -457,7 +457,7 @@ This block of text is *right-aligned*.
 :::
 ```
 
-::: {}
+::: pfa-align-right
 This block of text is *right-aligned*.
 :::
 
@@ -471,7 +471,7 @@ while preserving explicit line breaks.
 :::
 ```
 
-::: {}
+::: pfa-align-center
 This block of text\
 is *center-aligned*\
 while preserving explicit line breaks.
@@ -490,15 +490,19 @@ may be included alongside class definitions.
 
 ### Bracketed Span Composition
 
-  -----------------------------------------------------------------------------------------------------------------------------------
+  -------------------------------------------------------------------------------------------------------------------------------
   Style                Syntax                                                                     Output
-  -------------------- -------------------------------------------------------------------------- -----------------------------------
-  Bold Sans-Serif      `[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color="red"}`   [Sample]{style="color: #FF0000;"}
+  -------------------- -------------------------------------------------------------------------- -------------------------------
+  Bold Sans-Serif      `[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color="red"}`   [Sample]{.pfa-weight-bold
+                                                                                                  .pfa-family-sans .pfa-size-l
+                                                                                                  style="color: #FF0000;"}
 
-  Italic Monospace     `[Sample]{.pfa-style-italic .pfa-family-mono .pfa-size-s}`                 Sample
+  Italic Monospace     `[Sample]{.pfa-style-italic .pfa-family-mono .pfa-size-s}`                 [Sample]{.pfa-style-italic
+                                                                                                  .pfa-family-mono .pfa-size-s}
 
-  Small Caps, Colored  `[Sample]{.pfa-style-smallcaps pfa-color="forestgreen"}`                   [Sample]{style="color: #228B22;"}
-  -----------------------------------------------------------------------------------------------------------------------------------
+  Small Caps, Colored  `[Sample]{.pfa-style-smallcaps pfa-color="forestgreen"}`                   [Sample]{.pfa-style-smallcaps
+                                                                                                  style="color: #228B22;"}
+  -------------------------------------------------------------------------------------------------------------------------------
 
 ### Fenced Div Composition
 
@@ -513,7 +517,7 @@ A centered, bold, sans-serif, large, midnight-blue Fenced Div demonstrating mult
 :::
 ```
 
-::: {style="color: #191970;"}
+::: {.pfa-align-center .pfa-family-sans .pfa-weight-bold .pfa-size-l style="color: #191970;"}
 A centered, bold, sans-serif, large, midnight-blue Fenced Div
 demonstrating multiple combined utilities from the filter.
 :::

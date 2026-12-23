@@ -177,7 +177,10 @@
     , Str "fox"
     , Space
     , Span
-        ( "" , [] , [ ( "style" , "color: #FF0000;" ) ] )
+        ( ""
+        , [ "pfa-weight-bold" , "pfa-family-sans" , "pfa-size-l" ]
+        , [ ( "style" , "color: #FF0000;" ) ]
+        )
         [ Str "jumps"
         , Space
         , Str "over"
@@ -262,7 +265,10 @@
     , Str "fox"
     , Space
     , Span
-        ( "" , [] , [] )
+        ( ""
+        , [ "pfa-style-italic" , "pfa-family-mono" , "pfa-size-s" ]
+        , []
+        )
         [ Str "jumps"
         , Space
         , Str "over"
@@ -353,7 +359,10 @@
     , Str "fox"
     , Space
     , Span
-        ( "" , [] , [ ( "style" , "color: #228B22;" ) ] )
+        ( ""
+        , [ "pfa-style-smallcaps" ]
+        , [ ( "style" , "color: #228B22;" ) ]
+        )
         [ Str "jumps"
         , Space
         , Str "over"

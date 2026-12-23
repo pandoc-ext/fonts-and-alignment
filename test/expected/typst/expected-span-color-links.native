@@ -1,0 +1,133 @@
+[ Header
+    2
+    ( "links-inherit-the-span-color" , [] , [] )
+    [ Str "1."
+    , Space
+    , Str "Links"
+    , Space
+    , Str "Inherit"
+    , Space
+    , Str "the"
+    , Space
+    , Str "Span"
+    , Space
+    , Str "Color"
+    ]
+, Para
+    [ Str "Verifies"
+    , Space
+    , Str "that"
+    , Space
+    , Str "a"
+    , Space
+    , Str "link"
+    , Space
+    , Str "inside"
+    , Space
+    , Str "a"
+    , Space
+    , Str "span"
+    , Space
+    , Str "with"
+    , Space
+    , Code ( "" , [] , [] ) "pfa-color"
+    , Space
+    , Str "takes"
+    , Space
+    , Str "the"
+    , Space
+    , Str "span\8217s"
+    , Space
+    , Str "color"
+    , Space
+    , Str "instead"
+    , Space
+    , Str "of"
+    , Space
+    , Str "the"
+    , Space
+    , Str "default"
+    , Space
+    , Str "link"
+    , Space
+    , Str "color."
+    ]
+, CodeBlock
+    ( "" , [ "markdown" ] , [] )
+    "Visit [[the Pandoc manual](https://pandoc.org/MANUAL.html)]{pfa-color=\"mediumvioletred\"} for details."
+, Para
+    [ Str "Visit"
+    , Space
+    , Span
+        ( "" , [] , [ ( "style" , "color: #C71585;" ) ] )
+        [ Link
+            ( "" , [] , [] )
+            [ Str "the" , Space , Str "Pandoc" , Space , Str "manual" ]
+            ( "https://pandoc.org/MANUAL.html" , "" )
+        ]
+    , Space
+    , Str "for"
+    , Space
+    , Str "details."
+    ]
+, Header
+    2
+    ( "hex-color-with-link" , [] , [] )
+    [ Str "2."
+    , Space
+    , Str "Hex"
+    , Space
+    , Str "Color"
+    , Space
+    , Str "with"
+    , Space
+    , Str "Link"
+    ]
+, Para
+    [ Str "Visit"
+    , Space
+    , Span
+        ( "" , [] , [ ( "style" , "color: #239DAD;" ) ] )
+        [ Link
+            ( "" , [] , [] )
+            [ Str "the" , Space , Str "Pandoc" , Space , Str "manual" ]
+            ( "https://pandoc.org/MANUAL.html" , "" )
+        ]
+    , Space
+    , Str "for"
+    , Space
+    , Str "details."
+    ]
+, Header
+    2
+    ( "background-color-only-leaves-links-alone" , [] , [] )
+    [ Str "3."
+    , Space
+    , Str "Background"
+    , Space
+    , Str "Color"
+    , Space
+    , Str "Only"
+    , Space
+    , Str "Leaves"
+    , Space
+    , Str "Links"
+    , Space
+    , Str "Alone"
+    ]
+, Para
+    [ Str "Visit"
+    , Space
+    , Span
+        ( "" , [] , [ ( "style" , "background-color: #FFFFE0;" ) ] )
+        [ Link
+            ( "" , [] , [] )
+            [ Str "the" , Space , Str "Pandoc" , Space , Str "manual" ]
+            ( "https://pandoc.org/MANUAL.html" , "" )
+        ]
+    , Space
+    , Str "for"
+    , Space
+    , Str "details."
+    ]
+]

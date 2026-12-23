@@ -1,0 +1,80 @@
+\subsection{1. Links Inherit the Div
+Color}\label{links-inherit-the-div-color}
+
+Verifies that a link inside a div with \texttt{pfa-color} takes the
+div's color instead of the default link color.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{::: \{pfa{-}color="mediumvioletred"\}}
+\NormalTok{Visit }\CommentTok{[}\OtherTok{the Pandoc manual}\CommentTok{](https://pandoc.org/MANUAL.html)}\NormalTok{ for details.}
+\NormalTok{:::}
+\end{Highlighting}
+\end{Shaded}
+
+{\definecolor{pfatc}{HTML}{C71585}\color[HTML]{C71585}\makeatletter\@ifpackageloaded{hyperref}{\hypersetup{linkcolor=pfatc,urlcolor=pfatc,citecolor=pfatc,filecolor=pfatc}}{}\makeatother 
+
+Visit \href{https://pandoc.org/MANUAL.html}{the Pandoc manual} for
+details.
+
+}
+
+\subsection{2. Hex Color with Link}\label{hex-color-with-link}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{::: \{pfa{-}color="\#239dad"\}}
+\NormalTok{Visit }\CommentTok{[}\OtherTok{the Pandoc manual}\CommentTok{](https://pandoc.org/MANUAL.html)}\NormalTok{ for details.}
+\NormalTok{:::}
+\end{Highlighting}
+\end{Shaded}
+
+{\definecolor{pfatc}{HTML}{239DAD}\color[HTML]{239DAD}\makeatletter\@ifpackageloaded{hyperref}{\hypersetup{linkcolor=pfatc,urlcolor=pfatc,citecolor=pfatc,filecolor=pfatc}}{}\makeatother 
+
+Visit \href{https://pandoc.org/MANUAL.html}{the Pandoc manual} for
+details.
+
+}
+
+\subsection{3. Background Color Only Leaves Links
+Alone}\label{background-color-only-leaves-links-alone}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{::: \{pfa{-}bg{-}color="lightyellow"\}}
+\NormalTok{Visit }\CommentTok{[}\OtherTok{the Pandoc manual}\CommentTok{](https://pandoc.org/MANUAL.html)}\NormalTok{ for details.}
+\NormalTok{:::}
+\end{Highlighting}
+\end{Shaded}
+
+\begingroup
+\definecolor{pfabg}{HTML}{FFFFE0}
+\begin{tcolorbox}[breakable, boxsep=0pt, top=0pt, right=0pt, bottom=0pt, left=0pt, colback=pfabg, boxrule=0pt, frame hidden, sharp corners]
+
+Visit \href{https://pandoc.org/MANUAL.html}{the Pandoc manual} for
+details.
+
+\end{tcolorbox}
+\endgroup
+
+\subsection{4. A Different Color for One
+Link}\label{a-different-color-for-one-link}
+
+Wrapping the link in its own span overrides the div's color for that
+link only.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{::: \{pfa{-}color="red"\}}
+\NormalTok{Red text and [}\CommentTok{[}\OtherTok{a green link}\CommentTok{](https://pandoc.org/MANUAL.html)}\NormalTok{]\{pfa{-}color="green"\}.}
+\NormalTok{:::}
+\end{Highlighting}
+\end{Shaded}
+
+{\definecolor{pfatc}{HTML}{FF0000}\color[HTML]{FF0000}\makeatletter\@ifpackageloaded{hyperref}{\hypersetup{linkcolor=pfatc,urlcolor=pfatc,citecolor=pfatc,filecolor=pfatc}}{}\makeatother 
+
+Red text and
+{{\definecolor{pfatc}{HTML}{008000}\color[HTML]{008000}\makeatletter\@ifpackageloaded{hyperref}{\hypersetup{linkcolor=pfatc,urlcolor=pfatc,citecolor=pfatc,filecolor=pfatc}}{}\makeatother \href{https://pandoc.org/MANUAL.html}{a
+green link}}}.
+
+}
