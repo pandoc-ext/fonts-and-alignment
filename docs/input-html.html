@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.10" />
+  <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Nandakumar Chandrasekhar" />
   <meta name="dcterms.date" content="2026-07-08" />
@@ -12,6 +12,12 @@
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -28,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
     /* CSS for syntax highlighting */
     html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
@@ -57,132 +62,92 @@
         -khtml-user-select: none; -moz-user-select: none;
         -ms-user-select: none; user-select: none;
         padding: 0 4px; width: 4em;
-        color: #aaaaaa;
       }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      {  background-color: #f8f8f8; }
+    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      { color: #cccccc; background-color: #303030; }
     @media screen {
     pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
     }
-    code span.al { color: #ef2929; } /* Alert */
-    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
-    code span.at { color: #204a87; } /* Attribute */
-    code span.bn { color: #0000cf; } /* BaseN */
-    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #4e9a06; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #8f5902; font-style: italic; } /* Comment */
-    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
-    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
-    code span.dt { color: #204a87; } /* DataType */
-    code span.dv { color: #0000cf; } /* DecVal */
-    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.al { color: #ffcfaf; } /* Alert */
+    code span.an { color: #7f9f7f; font-weight: bold; } /* Annotation */
+    code span.at { } /* Attribute */
+    code span.bn { color: #dca3a3; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #f0dfaf; } /* ControlFlow */
+    code span.ch { color: #dca3a3; } /* Char */
+    code span.cn { color: #dca3a3; font-weight: bold; } /* Constant */
+    code span.co { color: #7f9f7f; } /* Comment */
+    code span.cv { color: #7f9f7f; font-weight: bold; } /* CommentVar */
+    code span.do { color: #7f9f7f; } /* Documentation */
+    code span.dt { color: #dfdfbf; } /* DataType */
+    code span.dv { color: #dcdccc; } /* DecVal */
+    code span.er { color: #c3bf9f; } /* Error */
     code span.ex { } /* Extension */
-    code span.fl { color: #0000cf; } /* Float */
-    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.fl { color: #c0bed1; } /* Float */
+    code span.fu { color: #efef8f; } /* Function */
     code span.im { } /* Import */
-    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
-    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
-    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
-    code span.ot { color: #8f5902; } /* Other */
-    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
-    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
-    code span.ss { color: #4e9a06; } /* SpecialString */
-    code span.st { color: #4e9a06; } /* String */
-    code span.va { color: #000000; } /* Variable */
-    code span.vs { color: #4e9a06; } /* VerbatimString */
-    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+    code span.in { color: #7f9f7f; font-weight: bold; } /* Information */
+    code span.kw { color: #f0dfaf; } /* Keyword */
+    code span.op { color: #f0efd0; } /* Operator */
+    code span.ot { color: #efef8f; } /* Other */
+    code span.pp { color: #ffcfaf; font-weight: bold; } /* Preprocessor */
+    code span.sc { color: #dca3a3; } /* SpecialChar */
+    code span.ss { color: #cc9393; } /* SpecialString */
+    code span.st { color: #cc9393; } /* String */
+    code span.va { } /* Variable */
+    code span.vs { color: #cc9393; } /* VerbatimString */
+    code span.wa { color: #7f9f7f; font-weight: bold; } /* Warning */
   </style>
   <link rel="stylesheet" href="fonts-and-alignment.css" />
   <link rel="stylesheet" href="preview-styles.css" />
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title"><div
-class="line-block">Demonstration
-of<br />
-Fonts and Alignment
-Filter<br />
+<h1 class="title"><div class="line-block">Demonstration of<br />
+Fonts and Alignment Filter<br />
 for Pandoc</div></h1>
-<p class="author">Nandakumar
-Chandrasekhar</p>
+<p class="author">Nandakumar Chandrasekhar</p>
 <p class="date">2026-07-08</p>
 </header>
-<h2
-id="introduction">Introduction</h2>
-<p>This document showcases the
-features of the
-<code>fonts-and-alignment</code>
-Pandoc Lua filter. Each
-example displays the required
-Markdown syntax alongside its
-rendered output, ensuring
-consistent typography across
-LaTeX, Typst, and HTML
-formats.<a href="#fn1"
-class="footnote-ref"
-id="fnref1"
+<h2 id="introduction">Introduction</h2>
+<p>This document showcases the features of the
+<code>fonts-and-alignment</code> Pandoc Lua filter. Each example
+displays the required Markdown syntax alongside its rendered output,
+ensuring consistent typography across LaTeX, Typst, and HTML formats.<a
+href="#fn1" class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a></p>
-<p>The extension leverages
-Pandoc’s
-<code>fenced_divs</code> and
-<code>bracketed_spans</code>
-extensions. If these are
-disabled, the filter will
-issue a terminal warning and
-render the elements as raw
-text instead of applying the
-styles.</p>
-<h2
-id="bracketed-spans-and-fenced-divs-invocations">Bracketed
-Spans and Fenced Divs
-Invocations</h2>
-<p>This filter follows
-Pandoc’s standard conventions
-for container-based styling:
-use Bracketed Spans for inline
-text and Fenced Divs for
-block-level content. For
-further details on these
-syntax standards, please refer
-to <a
+<p>The extension leverages Pandoc’s <code>fenced_divs</code> and
+<code>bracketed_spans</code> extensions. If these are disabled, the
+filter will issue a terminal warning and render the elements as raw text
+instead of applying the styles.</p>
+<h2 id="bracketed-spans-and-fenced-divs-invocations">Bracketed Spans and
+Fenced Divs Invocations</h2>
+<p>This filter follows Pandoc’s standard conventions for container-based
+styling: use Bracketed Spans for inline text and Fenced Divs for
+block-level content. For further details on these syntax standards,
+please refer to <a
 href="https://pandoc.org/demo/example33/8.18-divs-and-spans.html">Pandoc
-User’s Guide: Divs and
-Spans</a>.</p>
-<div class="sourceCode"
-id="cb1"><pre
+User’s Guide: Divs and Spans</a>.</p>
+<div class="sourceCode" id="cb1"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">This is a line of text in extra extra large font.</span><span class="co">]</span>{.pfa-size-2xl}</span></code></pre></div>
-<p><span>This is a line of
-text in extra extra large
-font.</span></p>
-<div class="sourceCode"
-id="cb2"><pre
+<p><span class="pfa-size-2xl">This is a line of text in extra extra
+large font.</span></p>
+<div class="sourceCode" id="cb2"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-size-2xl}</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>This multiline block showcases the filters&#39;s capability to apply extra extra large font to an entire section of text by wrapping the content in a Fenced Div.</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This multiline block
-showcases the filters’s
-capability to apply extra
-extra large font to an entire
-section of text by wrapping
-the content in a Fenced
-Div.</p>
+<div class="pfa-size-2xl">
+<p>This multiline block showcases the filters’s capability to apply
+extra extra large font to an entire section of text by wrapping the
+content in a Fenced Div.</p>
 </div>
-<h2
-id="font-sizing-in-bracketed-spans">Font
-Sizing in Bracketed Spans</h2>
-<p>The extension provides nine
-predefined sizing hooks to
-scale text relative to the
-document’s base/normal font
-size. The <em>LaTeX
-Reference</em> column is
-provided for descriptive
-purposes, as these labels are
-not native to Typst or
-HTML/CSS.</p>
+<h2 id="font-sizing-in-bracketed-spans">Font Sizing in Bracketed
+Spans</h2>
+<p>The extension provides nine predefined sizing hooks to scale text
+relative to the document’s base/normal font size. The <em>LaTeX
+Reference</em> column is provided for descriptive purposes, as these
+labels are not native to Typst or HTML/CSS.</p>
 <table>
 <colgroup>
 <col style="width: 24%" />
@@ -191,148 +156,101 @@ HTML/CSS.</p>
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">LaTeX
-Reference</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">LaTeX Reference</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">tiny</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-3xs}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">tiny</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-3xs}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-3xs">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">scriptsize</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-2xs}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">scriptsize</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-2xs}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-2xs">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">footnotesize</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-xs}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">footnotesize</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-xs}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-xs">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">small</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-s}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">small</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-s}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-s">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">normal</td>
+<td style="text-align: left;">normal</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-size-normal}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-size-normal">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">large</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-l}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">large</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-l}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-l">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Large</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-xl}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">Large</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-xl}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-xl">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">LARGE</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-2xl}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">LARGE</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-2xl}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-2xl">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">huge</td>
-<td
-style="text-align: left;"><code>[Sample]{.pfa-size-3xl}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;">huge</td>
+<td style="text-align: left;"><code>[Sample]{.pfa-size-3xl}</code></td>
+<td style="text-align: left;"><span
+class="pfa-size-3xl">Sample</span></td>
 </tr>
 </tbody>
 </table>
-<h2
-id="font-sizing-in-fenced-divs">Font
-Sizing in Fenced Divs</h2>
-<p>The same sizing classes can
-also be applied to Fenced
-Divs, allowing an entire block
-of text to be rendered at a
-specific font size.</p>
-<h3
-id="extra-small-font-size">Extra
-Small Font Size</h3>
-<div class="sourceCode"
-id="cb3"><pre
+<h2 id="font-sizing-in-fenced-divs">Font Sizing in Fenced Divs</h2>
+<p>The same sizing classes can also be applied to Fenced Divs, allowing
+an entire block of text to be rendered at a specific font size.</p>
+<h3 id="extra-small-font-size">Extra Small Font Size</h3>
+<div class="sourceCode" id="cb3"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-size-xs}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>This paragraph renders at the *extra small* font size.</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This paragraph renders at
-the <em>extra small</em> font
-size.</p>
+<div class="pfa-size-xs">
+<p>This paragraph renders at the <em>extra small</em> font size.</p>
 </div>
-<h3
-id="normal-font-size">Normal
-Font Size</h3>
-<div class="sourceCode"
-id="cb4"><pre
+<h3 id="normal-font-size">Normal Font Size</h3>
+<div class="sourceCode" id="cb4"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-size-normal}</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>This paragraph renders at the *normal* font size.</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This paragraph renders at
-the <em>normal</em> font
-size.</p>
+<div class="pfa-size-normal">
+<p>This paragraph renders at the <em>normal</em> font size.</p>
 </div>
-<h3 id="large-font-size">Large
-Font Size</h3>
-<div class="sourceCode"
-id="cb5"><pre
+<h3 id="large-font-size">Large Font Size</h3>
+<div class="sourceCode" id="cb5"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-size-l}</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>This paragraph renders at the *large* font size.</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This paragraph renders at
-the <em>large</em> font
-size.</p>
+<div class="pfa-size-l">
+<p>This paragraph renders at the <em>large</em> font size.</p>
 </div>
-<h2
-id="font-weights-shapes-and-families-in-bracketed-spans">Font
-Weights, Shapes, and Families
-in Bracketed Spans</h2>
-<p>The extension provides
-predefined typographic styles
-for Bracketed Spans. These
-styles are mapped to
-equivalent rendering
-properties across all formats
-to ensure consistent output,
-regardless of the underlying
+<h2 id="font-weights-shapes-and-families-in-bracketed-spans">Font
+Weights, Shapes, and Families in Bracketed Spans</h2>
+<p>The extension provides predefined typographic styles for Bracketed
+Spans. These styles are mapped to equivalent rendering properties across
+all formats to ensure consistent output, regardless of the underlying
 engine.</p>
 <table>
 <colgroup>
@@ -342,184 +260,131 @@ engine.</p>
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Typographic
-Style</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">Typographic Style</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">Normal
-(weight)</td>
+<td style="text-align: left;">Normal (weight)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-weight-normal}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-weight-normal">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Medium
-(weight)</td>
+<td style="text-align: left;">Medium (weight)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-weight-medium}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-weight-medium">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Bold
-(weight)</td>
+<td style="text-align: left;">Bold (weight)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-weight-bold}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-weight-bold">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Emphasis
-(style)</td>
+<td style="text-align: left;">Emphasis (style)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-emph}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-style-emph">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Upright
-(style)</td>
+<td style="text-align: left;">Upright (style)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-upright}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-style-upright">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Italic
-(style)</td>
+<td style="text-align: left;">Italic (style)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-italic}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-style-italic">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Slanted
-(style)</td>
+<td style="text-align: left;">Slanted (style)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-slanted}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-style-slanted">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Small
-Caps (style)</td>
+<td style="text-align: left;">Small Caps (style)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-smallcaps}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-style-smallcaps">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Serif
-(family)</td>
+<td style="text-align: left;">Serif (family)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-family-serif}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-family-serif">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Sans-Serif
-(family)</td>
+<td style="text-align: left;">Sans-Serif (family)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-family-sans}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-family-sans">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Monospace
-(family)</td>
+<td style="text-align: left;">Monospace (family)</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-family-mono}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-family-mono">Sample</span></td>
 </tr>
 </tbody>
 </table>
-<h2
-id="font-weights-shapes-and-families-in-fenced-divs">Font
-Weights, Shapes, and Families
-in Fenced Divs</h2>
-<p>These same typographic
-classes can also be applied to
-Fenced Divs, allowing an
-entire block of text to adopt
-a particular visual style.</p>
-<h3 id="bold-weight">Bold
-Weight</h3>
-<div class="sourceCode"
-id="cb6"><pre
+<h2 id="font-weights-shapes-and-families-in-fenced-divs">Font Weights,
+Shapes, and Families in Fenced Divs</h2>
+<p>These same typographic classes can also be applied to Fenced Divs,
+allowing an entire block of text to adopt a particular visual style.</p>
+<h3 id="bold-weight">Bold Weight</h3>
+<div class="sourceCode" id="cb6"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-weight-bold}</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>This paragraph is in bold weight.</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This paragraph is in bold
-weight.</p>
+<div class="pfa-weight-bold">
+<p>This paragraph is in bold weight.</p>
 </div>
-<h3 id="small-caps">Small
-Caps</h3>
-<div class="sourceCode"
-id="cb7"><pre
+<h3 id="small-caps">Small Caps</h3>
+<div class="sourceCode" id="cb7"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-style-smallcaps}</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>This paragraph is in small caps.</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This paragraph is in small
-caps.</p>
+<div class="pfa-style-smallcaps">
+<p>This paragraph is in small caps.</p>
 </div>
-<h3
-id="sans-serif-family">Sans-Serif
-Family</h3>
-<div class="sourceCode"
-id="cb8"><pre
+<h3 id="sans-serif-family">Sans-Serif Family</h3>
+<div class="sourceCode" id="cb8"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-family-sans}</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>This paragraph is in sans-serif.</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This paragraph is in
-sans-serif.</p>
+<div class="pfa-family-sans">
+<p>This paragraph is in sans-serif.</p>
 </div>
-<h2
-id="text-casing-transformations">Text
-Casing Transformations</h2>
-<p>Unlike purely visual
-styling in HTML/CSS—where <a
+<h2 id="text-casing-transformations">Text Casing Transformations</h2>
+<p>Unlike purely visual styling in HTML/CSS—where <a
 href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-transform"><code>text-transform</code></a>
-only changes how text is
-rendered—these casing
-transformations operate at the
-<a
+only changes how text is rendered—these casing transformations operate
+at the <a
 href="https://pandoc.org/MANUAL.html#abstract-syntax-tree">Pandoc
-Abstract Syntax Tree (AST)</a>
-level and modify the actual
-document content. This ensures
-that uppercase and lowercase
-conversions are preserved
-consistently across all output
-formats and remain intact when
-copied into other
-applications.</p>
-<h3
-id="casing-transformations-in-bracketed-spans">Casing
-Transformations in Bracketed
-Spans</h3>
+Abstract Syntax Tree (AST)</a> level and modify the actual document
+content. This ensures that uppercase and lowercase conversions are
+preserved consistently across all output formats and remain intact when
+copied into other applications.</p>
+<h3 id="casing-transformations-in-bracketed-spans">Casing
+Transformations in Bracketed Spans</h3>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -528,85 +393,55 @@ Spans</h3>
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Casing</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">Casing</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">Uppercase</td>
+<td style="text-align: left;">Uppercase</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-case-upper}</code></td>
-<td
-style="text-align: left;"><span>SAMPLE</span></td>
+<td style="text-align: left;"><span>SAMPLE</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Lowercase</td>
+<td style="text-align: left;">Lowercase</td>
 <td
 style="text-align: left;"><code>[SAMPLE]{.pfa-case-lower}</code></td>
-<td
-style="text-align: left;"><span>sample</span></td>
+<td style="text-align: left;"><span>sample</span></td>
 </tr>
 </tbody>
 </table>
-<h3
-id="casing-transformations-in-fenced-divs">Casing
-Transformations in Fenced
-Divs</h3>
-<h4
-id="lowercase">Lowercase</h4>
-<div class="sourceCode"
-id="cb9"><pre
+<h3 id="casing-transformations-in-fenced-divs">Casing Transformations in
+Fenced Divs</h3>
+<h4 id="lowercase">Lowercase</h4>
+<div class="sourceCode" id="cb9"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-case-lower}</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>THIS PARAGRAPH IS TRANSFORMED TO LOWERCASE.</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
 <div>
-<p>this paragraph is
-transformed to lowercase.</p>
+<p>this paragraph is transformed to lowercase.</p>
 </div>
-<h4
-id="uppercase">Uppercase</h4>
-<div class="sourceCode"
-id="cb10"><pre
+<h4 id="uppercase">Uppercase</h4>
+<div class="sourceCode" id="cb10"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-case-upper}</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>this paragraph is transformed to uppercase.</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
 <div>
-<p>THIS PARAGRAPH IS
-TRANSFORMED TO UPPERCASE.</p>
+<p>THIS PARAGRAPH IS TRANSFORMED TO UPPERCASE.</p>
 </div>
-<h2
-id="colors-and-backgrounds">Colors
-and Backgrounds</h2>
-<p>This section describes how
-to apply colors to text, as
-well as how to apply
-background fills, padding, and
-borders to your content.</p>
-<h3
-id="color-fundamentals">Color
-Fundamentals</h3>
-<p>The filter normalizes color
-inputs to ensure they render
-identically across LaTeX,
-Typst, and HTML.</p>
-<h4
-id="flexible-color-terminology">Flexible
-Color Terminology</h4>
-<p>For solid colors, the
-filter is case-insensitive and
-accepts most naming
-conventions. All examples
-below resolve to the standard
-CSS3
+<h2 id="colors-and-backgrounds">Colors and Backgrounds</h2>
+<p>This section describes how to apply colors to text, as well as how to
+apply background fills, padding, and borders to your content.</p>
+<h3 id="color-fundamentals">Color Fundamentals</h3>
+<p>The filter normalizes color inputs to ensure they render identically
+across LaTeX, Typst, and HTML.</p>
+<h4 id="flexible-color-terminology">Flexible Color Terminology</h4>
+<p>For solid colors, the filter is case-insensitive and accepts most
+naming conventions. All examples below resolve to the standard CSS3
 <code>mediumvioletred</code>:</p>
-<table style="width:100%;">
+<table style="width:99%;">
 <colgroup>
 <col style="width: 23%" />
 <col style="width: 60%" />
@@ -614,68 +449,50 @@ CSS3
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Naming</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">Naming</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">Lowercase</td>
+<td style="text-align: left;">Lowercase</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="mediumvioletred"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #C71585;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Title
-Case</td>
+<td style="text-align: left;">Title Case</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="Medium Violet Red"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #C71585;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Kebab
-Case</td>
+<td style="text-align: left;">Kebab Case</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="medium-violet-red"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #C71585;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Snake
-Case</td>
+<td style="text-align: left;">Snake Case</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="medium_violet_red"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #C71585;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Pascal
-Case</td>
+<td style="text-align: left;">Pascal Case</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="MediumVioletRed"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #C71585;">Sample</span></td>
 </tr>
 </tbody>
 </table>
-<h4 id="input-types">Input
-Types</h4>
+<h4 id="input-types">Input Types</h4>
 <table>
 <colgroup>
 <col style="width: 22%" />
@@ -684,107 +501,61 @@ Types</h4>
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Input
-Type</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">Input Type</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">CSS3
-Named</td>
+<td style="text-align: left;">CSS3 Named</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="crimson"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #DC143C;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Hex
-Full</td>
+<td style="text-align: left;">Hex Full</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="#2E8B57"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #2E8B57;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Hex
-Shorthand<a href="#fn2"
-class="footnote-ref"
-id="fnref2"
+<td style="text-align: left;">Hex Shorthand<a href="#fn2"
+class="footnote-ref" id="fnref2"
 role="doc-noteref"><sup>2</sup></a></td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="#666"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: #666666;">Sample</span></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Compatibility
-Note:</strong> To ensure
-cross-platform stability, use
-standard CSS3 named colors or
-hex codes. Avoid
-LaTeX-specific numbered
-variants (e.g.,
-<code>LightBlue3</code>), as
-these are not supported in web
-browsers or CSS.</p>
-<h3 id="color-mixing">Color
-Mixing</h3>
-<p>The extension supports
-LaTeX’s <code>xcolor</code>
-percentage-mixing syntax for
-tints, shades, and blends.
-This is the standardized
-syntax because it maps
-reliably across Typst, LaTeX,
-and HTML (which leverages the
-native CSS
-<code>color-mix()</code>
-function).</p>
-<h4
-id="supported-mixing-methods">Supported
-Mixing Methods</h4>
+<p><strong>Compatibility Note:</strong> To ensure cross-platform
+stability, use standard CSS3 named colors or hex codes. Avoid
+LaTeX-specific numbered variants (e.g., <code>LightBlue3</code>), as
+these are not supported in web browsers or CSS.</p>
+<h3 id="color-mixing">Color Mixing</h3>
+<p>The extension supports LaTeX’s <code>xcolor</code> percentage-mixing
+syntax for tints, shades, and blends. This is the standardized syntax
+because it maps reliably across Typst, LaTeX, and HTML (which leverages
+the native CSS <code>color-mix()</code> function).</p>
+<h4 id="supported-mixing-methods">Supported Mixing Methods</h4>
 <ul>
-<li><p><strong>Tinting
-(blending with
-white):</strong> Use the
-pattern
-<code>BaseColor!Percentage</code>.
-For example,
-<code>Maroon!40</code> yields
-40% Maroon and 60%
-white.</p></li>
-<li><p><strong>Shading
-(blending with
-black):</strong> Use the
-pattern
-<code>BaseColor!Percentage!black</code>.
-For example,
-<code>MediumVioletRed!80!black</code>
-yields 80% MediumVioletRed and
-20% black.</p></li>
-<li><p><strong>Two-Color
-Mix:</strong> Use the pattern
-<code>BaseColor!Percentage!MixColor</code>.
-For example,
-<code>RoyalBlue!50!ForestGreen</code>
-yields a 50/50 mix of both
+<li><p><strong>Tinting (blending with white):</strong> Use the pattern
+<code>BaseColor!Percentage</code>. For example, <code>Maroon!40</code>
+yields 40% Maroon and 60% white.</p></li>
+<li><p><strong>Shading (blending with black):</strong> Use the pattern
+<code>BaseColor!Percentage!black</code>. For example,
+<code>MediumVioletRed!80!black</code> yields 80% MediumVioletRed and 20%
+black.</p></li>
+<li><p><strong>Two-Color Mix:</strong> Use the pattern
+<code>BaseColor!Percentage!MixColor</code>. For example,
+<code>RoyalBlue!50!ForestGreen</code> yields a 50/50 mix of both
 colors.</p></li>
 </ul>
-<h4
-id="syntax-examples">Syntax
-Examples</h4>
+<h4 id="syntax-examples">Syntax Examples</h4>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -793,314 +564,180 @@ Examples</h4>
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Mixing
-Type</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">Mixing Type</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">Tint
-(40% Base)</td>
+<td style="text-align: left;">Tint (40% Base)</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="Maroon!40"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: color-mix(in srgb, #800000 40%, #FFFFFF);">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Shade
-(80% Base)</td>
+<td style="text-align: left;">Shade (80% Base)</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="MediumVioletRed!80!black"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: color-mix(in srgb, #C71585 80%, #000000);">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Mix
-(50/50)</td>
+<td style="text-align: left;">Mix (50/50)</td>
 <td
 style="text-align: left;"><code>[Sample]{pfa-color="RoyalBlue!50!ForestGreen"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
 style="color: color-mix(in srgb, #4169E1 50%, #228B22);">Sample</span></td>
 </tr>
 </tbody>
 </table>
-<h4
-id="important-compatibility-rules">Important
-Compatibility Rules</h4>
+<h4 id="important-compatibility-rules">Important Compatibility
+Rules</h4>
 <ul>
-<li><p><strong>Strictly Use
-LaTeX Syntax:</strong> Always
-use the
-<code>BaseColor!Percentage</code>
-pattern. This is the only
-syntax guaranteed to translate
-correctly across all three
-output formats.</p></li>
-<li><p><strong>Avoid Typst
-Native Syntax:</strong> If you
-use native Typst color syntax
-(e.g.,
-<code>color.mix()</code>), the
-filter will pass it directly
-to Typst. It will not be
-translated for LaTeX or
+<li><p><strong>Strictly Use LaTeX Syntax:</strong> Always use the
+<code>BaseColor!Percentage</code> pattern. This is the only syntax
+guaranteed to translate correctly across all three output
+formats.</p></li>
+<li><p><strong>Avoid Typst Native Syntax:</strong> If you use native
+Typst color syntax (e.g., <code>color.mix()</code>), the filter will
+pass it directly to Typst. It will not be translated for LaTeX or
 HTML.</p></li>
-<li><p><strong>Binary Mixing
-Only:</strong> You may blend a
-maximum of two colors.
-Multi-color mixing (e.g.,
-<code>Red!30!Blue!30!Green</code>)
+<li><p><strong>Binary Mixing Only:</strong> You may blend a maximum of
+two colors. Multi-color mixing (e.g., <code>Red!30!Blue!30!Green</code>)
 is not supported.</p></li>
-<li><p><strong>Casing
-Matters:</strong> Because
-mixing strings are passed
-directly to LaTeX, casing must
-be exact:</p>
+<li><p><strong>Casing Matters:</strong> Because mixing strings are
+passed directly to LaTeX, casing must be exact:</p>
 <ul>
 <li><p>Use lowercase for <a
 href="https://www.overleaf.com/learn/latex/Using_colours_in_LaTeX#Reference_guide">Core
-LaTeX colors</a> (e.g.,
-<code>black</code>,
-<code>red</code>).</p></li>
+LaTeX colors</a> (e.g., <code>black</code>, <code>red</code>).</p></li>
 <li><p>Use PascalCase for <a
 href="https://developer.mozilla.org/en-US/docs/Web/CSS/named-color">CSS3
-named colors</a> (e.g.,
-<code>RoyalBlue</code>,
+named colors</a> (e.g., <code>RoyalBlue</code>,
 <code>MediumVioletRed</code>).</p></li>
 </ul></li>
 </ul>
-<h3
-id="foreground-styling">Foreground
-Styling</h3>
-<p>Use the
-<code>pfa-color</code>
-attribute to change the color
-of the text itself. It can be
-applied to inline spans or
-multiline blocks.</p>
-<div class="sourceCode"
-id="cb11"><pre
+<h3 id="foreground-styling">Foreground Styling</h3>
+<p>Use the <code>pfa-color</code> attribute to change the color of the
+text itself. It can be applied to inline spans or multiline blocks.</p>
+<div class="sourceCode" id="cb11"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>This is normal text, but <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{pfa-color=&quot;tomato&quot;} overrides the default text color.</span></code></pre></div>
-<p>This is normal text, but
-<span
-style="color: #FF6347;">Sample</span>
-overrides the default text
-color.</p>
-<h3
-id="backgrounds-and-borders">Backgrounds
-and Borders</h3>
-<p>By combining background
-fills, padding, borders, and
-corner radii, you can
-highlight and emphasize text.
-These attributes can be
-applied to both inline
-bracketed spans and multiline
-fenced divs.</p>
-<h4
-id="the-core-attributes">The
-Core Attributes</h4>
+<p>This is normal text, but <span style="color: #FF6347;">Sample</span>
+overrides the default text color.</p>
+<h3 id="backgrounds-and-borders">Backgrounds and Borders</h3>
+<p>By combining background fills, padding, borders, and corner radii,
+you can highlight and emphasize text. These attributes can be applied to
+both inline bracketed spans and multiline fenced divs.</p>
+<h4 id="the-core-attributes">The Core Attributes</h4>
 <ul>
-<li><p><code>pfa-bg-color</code>:
-Defines the background fill
-color of the
-container.</p></li>
-<li><p><code>pfa-padding</code>:
-Controls internal spacing
-using standard CSS shorthands.
-Only <code>pt</code>,
-<code>em</code>, and
-<code>ex</code> are supported
-to guarantee cross-platform
-stability.</p>
+<li><p><code>pfa-bg-color</code>: Defines the background fill color of
+the container.</p></li>
+<li><p><code>pfa-padding</code>: Controls internal spacing using
+standard CSS shorthands. Only <code>pt</code>, <code>em</code>, and
+<code>ex</code> are supported to guarantee cross-platform stability.</p>
 <ul>
-<li><p>One value
-(<code>1em</code>): Applied to
-all four sides
+<li><p>One value (<code>1em</code>): Applied to all four sides
 evenly.</p></li>
-<li><p>Two values
-(<code>1em 0.5em</code>):
-Top/Bottom, then
+<li><p>Two values (<code>1em 0.5em</code>): Top/Bottom, then
 Left/Right.</p></li>
-<li><p>Three values
-(<code>1em 0.5em 2em</code>):
-Top, Left/Right,
+<li><p>Three values (<code>1em 0.5em 2em</code>): Top, Left/Right,
 Bottom.</p></li>
-<li><p>Four values
-(<code>1em 0.5em 2em 0.2em</code>):
-Top, Right, Bottom,
-Left.</p></li>
+<li><p>Four values (<code>1em 0.5em 2em 0.2em</code>): Top, Right,
+Bottom, Left.</p></li>
 </ul></li>
-<li><p><code>pfa-bg-border-width</code>:
-Defines the thickness of the
-border around all four sides.
-We strongly recommend using
-<code>pt</code> to ensure
-crisp print rendering. If this
-is omitted, the border
-defaults to
-<code>1pt</code>.</p></li>
-<li><p><code>pfa-bg-border-color</code>:
-Defines the color of the
+<li><p><code>pfa-bg-border-width</code>: Defines the thickness of the
+border around all four sides. We strongly recommend using
+<code>pt</code> to ensure crisp print rendering. If this is omitted, the
+border defaults to <code>1pt</code>.</p></li>
+<li><p><code>pfa-bg-border-color</code>: Defines the color of the
 border.</p></li>
-<li><p><code>pfa-bg-radius</code>:
-Rounds all four corners of the
-container uniformly. We
-recommend using
-<code>em</code> so the curve
-scales naturally with your
-text size.</p></li>
+<li><p><code>pfa-bg-radius</code>: Rounds all four corners of the
+container uniformly. We recommend using <code>em</code> so the curve
+scales naturally with your text size.</p></li>
 </ul>
-<h4
-id="example-1-inline-spans">Example
-1: Inline Spans</h4>
-<div class="sourceCode"
-id="cb12"><pre
+<h4 id="example-1-inline-spans">Example 1: Inline Spans</h4>
+<div class="sourceCode" id="cb12"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>This is a <span class="co">[</span><span class="ot">Sample</span><span class="co">]</span>{pfa-bg-color=&quot;aliceblue&quot; pfa-color=&quot;navy&quot; pfa-padding=&quot;0.2em 0.6em&quot; pfa-bg-border-width=&quot;0.5pt&quot; pfa-bg-border-color=&quot;steelblue&quot; pfa-bg-radius=&quot;1em&quot;} of an inline badge.</span></code></pre></div>
 <p>This is a <span
 style="color: #000080;background-color: #F0F8FF;padding: 0.2em 0.6em;border: 0.5pt solid #4682B4;border-radius: 1em;">Sample</span>
 of an inline badge.</p>
-<h4
-id="example-2-multiline-blocks">Example
-2: Multiline Blocks</h4>
-<div class="sourceCode"
-id="cb13"><pre
+<h4 id="example-2-multiline-blocks">Example 2: Multiline Blocks</h4>
+<div class="sourceCode" id="cb13"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>::: {pfa-bg-color=&quot;ghostwhite&quot; pfa-padding=&quot;1.5em&quot; pfa-bg-border-width=&quot;1.5pt&quot; pfa-bg-border-color=&quot;maroon&quot; pfa-bg-radius=&quot;0.4em&quot;}</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>**Important Note:** This block utilizes the full suite of styling attributes to create a container with a light background, a maroon border, and rounded corners.</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
 <div
 style="background-color: #F8F8FF;padding: 1.5em;border: 1.5pt solid #800000;border-radius: 0.4em;">
-<p><strong>Important
-Note:</strong> This block
-utilizes the full suite of
-styling attributes to create a
-container with a light
-background, a maroon border,
-and rounded corners.</p>
+<p><strong>Important Note:</strong> This block utilizes the full suite
+of styling attributes to create a container with a light background, a
+maroon border, and rounded corners.</p>
 </div>
-<h3
-id="typst-named-palette">Typst
-Named Palette</h3>
-<p>You can access Typst’s
-native predefined colors by
-prefixing the color name with
-<code>typst</code>.</p>
+<h3 id="typst-named-palette">Typst Named Palette</h3>
+<p>You can access Typst’s native predefined colors by prefixing the
+color name with <code>typst</code>.</p>
 <ul>
 <li><p><strong>Syntax:</strong>
 <code>[Sample]{pfa-bg-color="typstmaroon" pfa-color="white" pfa-padding="0.2em"}</code></p></li>
-<li><p><strong>Output:</strong>
-<span
+<li><p><strong>Output:</strong> <span
 style="color: #FFFFFF;background-color: #85144B;padding: 0.2em;">Sample</span></p></li>
 </ul>
-<h2
-id="text-alignment-within-fenced-divs">Text
-Alignment within Fenced
+<h2 id="text-alignment-within-fenced-divs">Text Alignment within Fenced
 Divs</h2>
-<p>The
-<code>pfa-align-*</code>
-classes control text alignment
-within a Fenced Div while
-explicitly preserving hard
-line breaks (<code>\</code>).
-These utilities map directly
-to native LaTeX commands
-(<code>\raggedright</code>,
-<code>\centering</code>, and
-<code>\raggedleft</code>) in
-PDF output and equivalent CSS
-behaviors in HTML, making them
-ideal for formatting poetry,
-lyrics, or multi-line
+<p>The <code>pfa-align-*</code> classes control text alignment within a
+Fenced Div while explicitly preserving hard line breaks
+(<code>\</code>). These utilities map directly to native LaTeX commands
+(<code>\raggedright</code>, <code>\centering</code>, and
+<code>\raggedleft</code>) in PDF output and equivalent CSS behaviors in
+HTML, making them ideal for formatting poetry, lyrics, or multi-line
 blocks.</p>
-<h3
-id="left-aligned-text">Left-aligned
-Text</h3>
-<div class="sourceCode"
-id="cb14"><pre
+<h3 id="left-aligned-text">Left-aligned Text</h3>
+<div class="sourceCode" id="cb14"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-left}</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>This block of text is *left-aligned*.</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This block of text is
-<em>left-aligned</em>.</p>
+<div class="pfa-align-left">
+<p>This block of text is <em>left-aligned</em>.</p>
 </div>
-<h3
-id="center-aligned-text">Center-aligned
-Text</h3>
-<div class="sourceCode"
-id="cb15"><pre
+<h3 id="center-aligned-text">Center-aligned Text</h3>
+<div class="sourceCode" id="cb15"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-center}</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>This block of text is *center-aligned*.</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This block of text is
-<em>center-aligned</em>.</p>
+<div class="pfa-align-center">
+<p>This block of text is <em>center-aligned</em>.</p>
 </div>
-<h3
-id="right-aligned-text">Right-aligned
-Text</h3>
-<div class="sourceCode"
-id="cb16"><pre
+<h3 id="right-aligned-text">Right-aligned Text</h3>
+<div class="sourceCode" id="cb16"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-right}</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>This block of text is *right-aligned*.</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
-<p>This block of text is
-<em>right-aligned</em>.</p>
+<div class="pfa-align-right">
+<p>This block of text is <em>right-aligned</em>.</p>
 </div>
-<h3
-id="line-break-preservation">Line
-Break Preservation</h3>
-<div class="sourceCode"
-id="cb17"><pre
+<h3 id="line-break-preservation">Line Break Preservation</h3>
+<div class="sourceCode" id="cb17"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-center}</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>This block of text\</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>is *center-aligned*\</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>while preserving explicit line breaks.</span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div>
+<div class="pfa-align-center">
 <p>This block of text<br />
-is
-<em>center-aligned</em><br />
-while preserving explicit line
-breaks.</p>
+is <em>center-aligned</em><br />
+while preserving explicit line breaks.</p>
 </div>
-<h2
-id="combining-multiple-classes">Combining
-Multiple Classes</h2>
-<p>Multiple typographic
-utilities can be combined
-within the same element. Font,
-size, color, alignment, and
-decoration classes are
-designed to compose
-independently and can be
-applied together to both
-Bracketed Spans and Fenced
-Divs.</p>
-<p>Class names are
-space-separated within
-<code>{}</code> following
-Pandoc attribute syntax. In
-addition to classes, key-value
-attributes such as
-<code>pfa-color</code> may be
-included alongside class
+<h2 id="combining-multiple-classes">Combining Multiple Classes</h2>
+<p>Multiple typographic utilities can be combined within the same
+element. Font, size, color, alignment, and decoration classes are
+designed to compose independently and can be applied together to both
+Bracketed Spans and Fenced Divs.</p>
+<p>Class names are space-separated within <code>{}</code> following
+Pandoc attribute syntax. In addition to classes, key-value attributes
+such as <code>pfa-color</code> may be included alongside class
 definitions.</p>
-<h3
-id="bracketed-span-composition">Bracketed
-Span Composition</h3>
+<h3 id="bracketed-span-composition">Bracketed Span Composition</h3>
 <table>
 <colgroup>
 <col style="width: 28%" />
@@ -1109,464 +746,277 @@ Span Composition</h3>
 </colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Style</th>
-<th
-style="text-align: left;">Syntax</th>
-<th
-style="text-align: left;">Output</th>
+<th style="text-align: left;">Style</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: left;">Output</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;">Bold
-Sans-Serif</td>
+<td style="text-align: left;">Bold Sans-Serif</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-wight-bold .pfa-family-sans .pfa-size-l pfa-color="red"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span
+class="pfa-weight-bold pfa-family-sans pfa-size-l"
 style="color: #FF0000;">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Italic
-Monospace</td>
+<td style="text-align: left;">Italic Monospace</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-italic .pfa-family-mono .pfa-size-s}</code></td>
-<td
-style="text-align: left;"><span>Sample</span></td>
+<td style="text-align: left;"><span
+class="pfa-style-italic pfa-family-mono pfa-size-s">Sample</span></td>
 </tr>
 <tr>
-<td
-style="text-align: left;">Small
-Caps, Colored</td>
+<td style="text-align: left;">Small Caps, Colored</td>
 <td
 style="text-align: left;"><code>[Sample]{.pfa-style-smallcaps pfa-color="forestgreen"}</code></td>
-<td
-style="text-align: left;"><span
+<td style="text-align: left;"><span class="pfa-style-smallcaps"
 style="color: #228B22;">Sample</span></td>
 </tr>
 </tbody>
 </table>
-<h3
-id="fenced-div-composition">Fenced
-Div Composition</h3>
-<p>Multiple utilities can also
-be applied to Fenced Divs to
-control alignment, typography,
-and color simultaneously. The
-resulting block inherits all
-specified styles while
-preserving Pandoc’s standard
+<h3 id="fenced-div-composition">Fenced Div Composition</h3>
+<p>Multiple utilities can also be applied to Fenced Divs to control
+alignment, typography, and color simultaneously. The resulting block
+inherits all specified styles while preserving Pandoc’s standard
 attribute behavior.</p>
-<div class="sourceCode"
-id="cb18"><pre
+<div class="sourceCode" id="cb18"><pre
 class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>::: {.pfa-align-center .pfa-family-sans .pfa-weight-bold .pfa-size-l pfa-color=&quot;midnightblue&quot;}</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>A centered, bold, sans-serif, large, midnight-blue Fenced Div demonstrating multiple combined utilities from the filter.</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div>
-<div style="color: #191970;">
-<p>A centered, bold,
-sans-serif, large,
-midnight-blue Fenced Div
-demonstrating multiple
-combined utilities from the
-filter.</p>
+<div class="pfa-align-center pfa-family-sans pfa-weight-bold pfa-size-l"
+style="color: #191970;">
+<p>A centered, bold, sans-serif, large, midnight-blue Fenced Div
+demonstrating multiple combined utilities from the filter.</p>
 </div>
-<h2
-id="legacy-aliases-deprecated">Legacy
-Aliases (Deprecated)</h2>
-<p><strong>Warning:</strong>
-Legacy aliases are deprecated.
-They are retained strictly for
-backward compatibility and
-will be entirely removed in
-the next major release. New
-documents should use the
-<code>pfa-*</code> namespaces
-going forward.</p>
-<h3
-id="font-sizing-aliases">Font
-Sizing Aliases</h3>
+<h2 id="legacy-aliases-deprecated">Legacy Aliases (Deprecated)</h2>
+<p><strong>Warning:</strong> Legacy aliases are deprecated. They are
+retained strictly for backward compatibility and will be entirely
+removed in the next major release. New documents should use the
+<code>pfa-*</code> namespaces going forward.</p>
+<h3 id="font-sizing-aliases">Font Sizing Aliases</h3>
 <table>
-<colgroup>
-<col style="width: 41%" />
-<col style="width: 58%" />
-</colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Legacy
-Class</th>
-<th
-style="text-align: left;">Modern
-Class</th>
+<th style="text-align: left;">Legacy Class</th>
+<th style="text-align: left;">Modern Class</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;"><code>xsmall</code></td>
-<td
-style="text-align: left;"><code>pfa-text-xs</code></td>
+<td style="text-align: left;"><code>xsmall</code></td>
+<td style="text-align: left;"><code>pfa-text-xs</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>small</code></td>
-<td
-style="text-align: left;"><code>pfa-text-s</code></td>
+<td style="text-align: left;"><code>small</code></td>
+<td style="text-align: left;"><code>pfa-text-s</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>normal</code></td>
-<td
-style="text-align: left;"><code>pfa-text-normal</code></td>
+<td style="text-align: left;"><code>normal</code></td>
+<td style="text-align: left;"><code>pfa-text-normal</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>large</code></td>
-<td
-style="text-align: left;"><code>pfa-text-l</code></td>
+<td style="text-align: left;"><code>large</code></td>
+<td style="text-align: left;"><code>pfa-text-l</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>xlarge</code></td>
-<td
-style="text-align: left;"><code>pfa-text-xl</code></td>
+<td style="text-align: left;"><code>xlarge</code></td>
+<td style="text-align: left;"><code>pfa-text-xl</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>xxlarge</code></td>
-<td
-style="text-align: left;"><code>pfa-text-2xl</code></td>
+<td style="text-align: left;"><code>xxlarge</code></td>
+<td style="text-align: left;"><code>pfa-text-2xl</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>huge</code></td>
-<td
-style="text-align: left;"><code>pfa-text-3xl</code></td>
+<td style="text-align: left;"><code>huge</code></td>
+<td style="text-align: left;"><code>pfa-text-3xl</code></td>
 </tr>
 </tbody>
 </table>
-<h3
-id="font-weight-shape-and-family-aliases">Font
-Weight, Shape, and Family
-Aliases</h3>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 28%" />
-<col style="width: 23%" />
-<col style="width: 47%" />
-</colgroup>
-<thead>
-<tr>
-<th
-style="text-align: left;">Legacy
-Class</th>
-<th
-style="text-align: left;">Shorthand</th>
-<th
-style="text-align: left;">Modern
-Class</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td
-style="text-align: left;"><code>bold</code></td>
-<td
-style="text-align: left;"><code>bf</code></td>
-<td
-style="text-align: left;"><code>pfa-font-bold</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>emphasis</code></td>
-<td
-style="text-align: left;"><code>em</code></td>
-<td
-style="text-align: left;"><code>pfa-font-emphasis</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>italic</code></td>
-<td
-style="text-align: left;"><code>it</code></td>
-<td
-style="text-align: left;"><code>pfa-font-italic</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>medium</code></td>
-<td
-style="text-align: left;"><code>md</code></td>
-<td
-style="text-align: left;"><code>pfa-font-medium</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>monospace</code></td>
-<td
-style="text-align: left;"><code>tt</code></td>
-<td
-style="text-align: left;"><code>pfa-font-mono</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>normalfont</code></td>
-<td
-style="text-align: left;"><code>nf</code></td>
-<td
-style="text-align: left;"><code>pfa-font-normal</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>sans</code></td>
-<td
-style="text-align: left;"><code>sf</code></td>
-<td
-style="text-align: left;"><code>pfa-font-sans</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>serif</code></td>
-<td
-style="text-align: left;"><code>rm</code></td>
-<td
-style="text-align: left;"><code>pfa-font-serif</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>slanted</code></td>
-<td
-style="text-align: left;"><code>sl</code></td>
-<td
-style="text-align: left;"><code>pfa-font-slanted</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>smallcaps</code></td>
-<td
-style="text-align: left;"><code>sc</code></td>
-<td
-style="text-align: left;"><code>pfa-font-smallcaps</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>upright</code></td>
-<td
-style="text-align: left;"><code>up</code></td>
-<td
-style="text-align: left;"><code>pfa-font-upright</code></td>
-</tr>
-</tbody>
-</table>
-<h3
-id="alignment-aliases">Alignment
-Aliases</h3>
+<h3 id="font-weight-shape-and-family-aliases">Font Weight, Shape, and
+Family Aliases</h3>
 <table>
-<colgroup>
-<col style="width: 40%" />
-<col style="width: 59%" />
-</colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Legacy
-Class</th>
-<th
-style="text-align: left;">Modern
-Class</th>
+<th style="text-align: left;">Legacy Class</th>
+<th style="text-align: left;">Shorthand</th>
+<th style="text-align: left;">Modern Class</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;"><code>centering</code></td>
-<td
-style="text-align: left;"><code>pfa-align-center</code></td>
+<td style="text-align: left;"><code>bold</code></td>
+<td style="text-align: left;"><code>bf</code></td>
+<td style="text-align: left;"><code>pfa-font-bold</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>raggedleft</code></td>
-<td
-style="text-align: left;"><code>pfa-align-right</code></td>
+<td style="text-align: left;"><code>emphasis</code></td>
+<td style="text-align: left;"><code>em</code></td>
+<td style="text-align: left;"><code>pfa-font-emphasis</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>raggedright</code></td>
-<td
-style="text-align: left;"><code>pfa-align-left</code></td>
+<td style="text-align: left;"><code>italic</code></td>
+<td style="text-align: left;"><code>it</code></td>
+<td style="text-align: left;"><code>pfa-font-italic</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>medium</code></td>
+<td style="text-align: left;"><code>md</code></td>
+<td style="text-align: left;"><code>pfa-font-medium</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>monospace</code></td>
+<td style="text-align: left;"><code>tt</code></td>
+<td style="text-align: left;"><code>pfa-font-mono</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>normalfont</code></td>
+<td style="text-align: left;"><code>nf</code></td>
+<td style="text-align: left;"><code>pfa-font-normal</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sans</code></td>
+<td style="text-align: left;"><code>sf</code></td>
+<td style="text-align: left;"><code>pfa-font-sans</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>serif</code></td>
+<td style="text-align: left;"><code>rm</code></td>
+<td style="text-align: left;"><code>pfa-font-serif</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>slanted</code></td>
+<td style="text-align: left;"><code>sl</code></td>
+<td style="text-align: left;"><code>pfa-font-slanted</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>smallcaps</code></td>
+<td style="text-align: left;"><code>sc</code></td>
+<td style="text-align: left;"><code>pfa-font-smallcaps</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>upright</code></td>
+<td style="text-align: left;"><code>up</code></td>
+<td style="text-align: left;"><code>pfa-font-upright</code></td>
 </tr>
 </tbody>
 </table>
-<h3
-id="text-decoration-aliases">Text
-Decoration Aliases</h3>
+<h3 id="alignment-aliases">Alignment Aliases</h3>
 <table>
-<colgroup>
-<col style="width: 26%" />
-<col style="width: 22%" />
-<col style="width: 51%" />
-</colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Legacy
-Class</th>
-<th
-style="text-align: left;">Shorthand</th>
-<th
-style="text-align: left;">Modern
-Class</th>
+<th style="text-align: left;">Legacy Class</th>
+<th style="text-align: left;">Modern Class</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;"><code>uline</code></td>
-<td
-style="text-align: left;"><code>u</code></td>
-<td
-style="text-align: left;"><code>pfa-text-uline</code></td>
+<td style="text-align: left;"><code>centering</code></td>
+<td style="text-align: left;"><code>pfa-align-center</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>uuline</code></td>
-<td
-style="text-align: left;"><code>uu</code></td>
-<td
-style="text-align: left;"><code>pfa-text-uline-double</code></td>
+<td style="text-align: left;"><code>raggedleft</code></td>
+<td style="text-align: left;"><code>pfa-align-right</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>dashuline</code></td>
-<td
-style="text-align: left;"><code>dau</code></td>
-<td
-style="text-align: left;"><code>pfa-text-uline-dashed</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>dotuline</code></td>
-<td
-style="text-align: left;"><code>dou</code></td>
-<td
-style="text-align: left;"><code>pfa-text-uline-dotted</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>uwave</code></td>
-<td
-style="text-align: left;"><code>uw</code></td>
-<td
-style="text-align: left;"><code>pfa-text-uline-wave</code></td>
-</tr>
-<tr>
-<td
-style="text-align: left;"><code>sout</code></td>
-<td
-style="text-align: left;"><code>so</code></td>
-<td
-style="text-align: left;"><code>pfa-text-strikeout</code></td>
+<td style="text-align: left;"><code>raggedright</code></td>
+<td style="text-align: left;"><code>pfa-align-left</code></td>
 </tr>
 </tbody>
 </table>
-<h2
-id="removed-classes">Removed
-Classes</h2>
-<p>The following legacy
-classes were removed in
-version 2.0.0 and are no
-longer recognized by the
-filter. Existing documents
-should be updated to use the
-replacement classes shown
-below.</p>
+<h3 id="text-decoration-aliases">Text Decoration Aliases</h3>
 <table>
-<colgroup>
-<col style="width: 30%" />
-<col style="width: 20%" />
-<col style="width: 23%" />
-<col style="width: 25%" />
-</colgroup>
 <thead>
 <tr>
-<th
-style="text-align: left;">Removed
-Class</th>
-<th
-style="text-align: left;">Shorthand</th>
-<th
-style="text-align: left;">Removed
-In</th>
-<th
-style="text-align: left;">Replacement</th>
+<th style="text-align: left;">Legacy Class</th>
+<th style="text-align: left;">Shorthand</th>
+<th style="text-align: left;">Modern Class</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td
-style="text-align: left;"><code>center</code></td>
-<td
-style="text-align: left;">—</td>
-<td
-style="text-align: left;">2.0.0</td>
-<td
-style="text-align: left;"><code>pfa-align-center</code></td>
+<td style="text-align: left;"><code>uline</code></td>
+<td style="text-align: left;"><code>u</code></td>
+<td style="text-align: left;"><code>pfa-text-uline</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>flushleft</code></td>
-<td
-style="text-align: left;">—</td>
-<td
-style="text-align: left;">2.0.0</td>
-<td
-style="text-align: left;"><code>pfa-align-left</code></td>
+<td style="text-align: left;"><code>uuline</code></td>
+<td style="text-align: left;"><code>uu</code></td>
+<td style="text-align: left;"><code>pfa-text-uline-double</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>flushright</code></td>
-<td
-style="text-align: left;">—</td>
-<td
-style="text-align: left;">2.0.0</td>
-<td
-style="text-align: left;"><code>pfa-align-right</code></td>
+<td style="text-align: left;"><code>dashuline</code></td>
+<td style="text-align: left;"><code>dau</code></td>
+<td style="text-align: left;"><code>pfa-text-uline-dashed</code></td>
 </tr>
 <tr>
-<td
-style="text-align: left;"><code>xout</code></td>
-<td
-style="text-align: left;"><code>xo</code></td>
-<td
-style="text-align: left;">2.0.0</td>
-<td
-style="text-align: left;"><code>pfa-text-strikeout</code></td>
+<td style="text-align: left;"><code>dotuline</code></td>
+<td style="text-align: left;"><code>dou</code></td>
+<td style="text-align: left;"><code>pfa-text-uline-dotted</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uwave</code></td>
+<td style="text-align: left;"><code>uw</code></td>
+<td style="text-align: left;"><code>pfa-text-uline-wave</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sout</code></td>
+<td style="text-align: left;"><code>so</code></td>
+<td style="text-align: left;"><code>pfa-text-strikeout</code></td>
 </tr>
 </tbody>
 </table>
-<section id="footnotes"
-class="footnotes footnotes-end-of-document"
+<h2 id="removed-classes">Removed Classes</h2>
+<p>The following legacy classes were removed in version 2.0.0 and are no
+longer recognized by the filter. Existing documents should be updated to
+use the replacement classes shown below.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Removed Class</th>
+<th style="text-align: left;">Shorthand</th>
+<th style="text-align: left;">Removed In</th>
+<th style="text-align: left;">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>center</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">2.0.0</td>
+<td style="text-align: left;"><code>pfa-align-center</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flushleft</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">2.0.0</td>
+<td style="text-align: left;"><code>pfa-align-left</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flushright</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">2.0.0</td>
+<td style="text-align: left;"><code>pfa-align-right</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>xout</code></td>
+<td style="text-align: left;"><code>xo</code></td>
+<td style="text-align: left;">2.0.0</td>
+<td style="text-align: left;"><code>pfa-text-strikeout</code></td>
+</tr>
+</tbody>
+</table>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>HTML output
-requires the companion
-fonts-and-alignment.css
-stylesheet.<a href="#fnref1"
-class="footnote-back"
-role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Three-digit
-shorthand expands by
-duplicating each single
-hexadecimal digit per RGB
-channel (e.g., ‘#666’ expands
-to ‘#666666’).<a
-href="#fnref2"
-class="footnote-back"
-role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>HTML output requires the companion
+fonts-and-alignment.css stylesheet.<a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Three-digit shorthand expands by duplicating each single
+hexadecimal digit per RGB channel (e.g., ‘#666’ expands to ‘#666666’).<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 </body>
